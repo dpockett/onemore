@@ -56,7 +56,7 @@ input,textarea{font:inherit;font-size:16px;width:100%;background:var(--c1);borde
 </div>
 </header>
 <section class="lv">
-<div class="lvT"><span class="d">A2 <span style="color:var(--lime)">→</span> B1</span><span class="mut" style="font-weight:800" id="lvPct">0%</span></div>
+<div class="lvT"><span class="d" id="lvName">A2 <span style="color:var(--lime)">→</span> B1</span><span class="mut" style="font-weight:800" id="lvPct">0%</span></div>
 <div class="bar"><i id="lvBar" style="width:0"></i></div>
 <div class="lvS"><span id="lvLeft">84 checkpoints to go</span><span id="lvLvl">Level 1</span></div>
 </section>
@@ -86,8 +86,19 @@ h2{font-family:var(--d);font-size:28px;line-height:1.05;margin:4px 0 14px;letter
 .fin{margin-top:30px;border-radius:24px;padding:26px 20px;text-align:center;background:var(--c1);border:2px dashed var(--lime)}
 .fin b{font-family:var(--d);font-size:26px;display:block;color:var(--lime)}
 </style>
+<style>
+.seg{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--c1);border-radius:16px;padding:4px;margin-top:16px}
+.seg.on{display:grid}
+.seg button{min-height:42px;border-radius:12px;font-weight:800;font-size:14px;color:var(--mut)}
+.seg button[aria-selected=true]{background:var(--lime);color:#0a0a0a}
+.stg{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+.stg button{flex:none;border-radius:99px;padding:8px 14px;background:var(--c1);font-weight:800;font-size:14px;color:var(--mut);min-height:40px}
+.stg button[aria-selected=true]{background:#fff;color:#0a0a0a}
+.stg button.lk{opacity:.5}
+</style>
 <main>
-<section class="view on" id="v-path"><div id="path"></div></section>
+<div class="seg" id="seg" role="tablist"><button data-v="cards">Cards</button><button data-v="quiz">Quiz</button><button data-v="slang">Slang</button><button data-v="words">Mine</button></div>
+<section class="view on" id="v-path"><div class="stg" id="stg"></div><div id="path"></div></section>
 
 <style>
 .hero{border-radius:24px;background:var(--lime);color:#0a0a0a;padding:20px}
@@ -123,7 +134,7 @@ h2{font-family:var(--d);font-size:28px;line-height:1.05;margin:4px 0 14px;letter
 .say svg{width:18px;height:18px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:16px}
 </style>
-<section class="view" id="v-cards"><h2>Flashcards</h2><div id="cardArea"></div></section>
+<section class="view" id="v-cards"><h2>Flashcards</h2><button class="btn" id="addNew" style="width:100%;margin-bottom:12px">+ Add 5 new slang words to my cards</button><div id="cardArea"></div></section>
 
 <style>
 .qq{font-family:var(--d);font-size:clamp(28px,8vw,38px);line-height:1.05;margin:6px 0 18px}
@@ -182,7 +193,7 @@ h3.s{font-family:var(--d);font-size:20px;margin:24px 0 10px}
 #err{color:var(--red);font-size:14px;margin:0}
 </style>
 <section class="view" id="v-words">
-<h2>Phrasebook</h2>
+<h2>My phrases</h2>
 <form class="add" id="addForm">
 <input id="fEn" placeholder="I'm down" aria-label="Phrase in English" autocapitalize="off">
 <input id="fRu" placeholder="Я в деле" aria-label="Перевод">
@@ -191,6 +202,62 @@ h3.s{font-family:var(--d);font-size:20px;margin:24px 0 10px}
 </form>
 <input id="search" placeholder="Search" aria-label="Search" style="margin-bottom:6px">
 <div id="list"></div>
+</section>
+
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px}
+.chips button{flex:none;border-radius:99px;padding:7px 13px;background:var(--c1);font-weight:800;font-size:13px;color:var(--mut);min-height:38px}
+.chips button[aria-selected=true]{background:var(--lime);color:#0a0a0a}
+.sl{padding:13px 2px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.sl div{flex:1}.sl b{display:block;font-size:17px}.sl span{color:var(--lime);font-weight:600;font-size:14px;display:block}.sl small{color:var(--mut);font-style:italic}
+.ib.on{background:var(--lime);color:#0a0a0a}
+</style>
+<section class="view" id="v-slang">
+<h2>Slang dictionary</h2>
+<p class="mut" style="margin:-6px 0 12px;font-size:14px"><span id="slCount"></span> слов и фраз. Нажми «+», чтобы добавить в карточки.</p>
+<input id="slQ" placeholder="Search slang" aria-label="Search slang" style="margin-bottom:10px" autocapitalize="off">
+<div class="chips" id="slCats"></div>
+<div id="slList"></div>
+</section>
+
+<style>
+.chl{display:grid;gap:10px}
+.cht{display:flex;align-items:center;gap:12px;background:var(--c1);border-radius:20px;padding:14px;text-align:left;width:100%}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-size:18px;flex:none;color:#0a0a0a}
+.cht b{display:block;font-size:16px}.cht small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cht .lvb{margin-left:auto;font-size:11px;font-weight:800;background:var(--c2);border-radius:99px;padding:3px 9px;color:var(--mut);flex:none}
+.cht.done .lvb{background:var(--lime);color:#0a0a0a}
+.thread{display:flex;flex-direction:column;gap:8px;margin:8px 0 16px}
+.msg{max-width:82%;border-radius:22px;padding:10px 15px;font-size:16px;line-height:1.35;cursor:pointer;text-align:left}
+.msg.a{align-self:flex-start;background:var(--c2);border-bottom-left-radius:6px}
+.msg.b{align-self:flex-end;background:#2f6bff;color:#fff;border-bottom-right-radius:6px}
+.msg em{font-style:normal;font-weight:800;color:var(--lime)}.msg.b em{color:#fff;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px}
+.msg .tr{display:block;margin-top:6px;font-size:14px;opacity:.85;font-style:italic}
+.who{font-size:12px;color:var(--mut);font-weight:800;margin:4px 6px -4px}.who.b{align-self:flex-end}
+.gl{background:var(--c1);border-radius:20px;padding:6px 14px;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--lime);min-height:44px}
+</style>
+<section class="view" id="v-chats"><div id="chatArea"></div></section>
+
+<style>
+.cl{display:grid;gap:10px}
+.clc{display:flex;gap:12px;align-items:center;background:var(--c1);border-radius:20px;padding:14px;color:inherit;text-decoration:none}
+.clc .ic{width:46px;height:46px;border-radius:14px;background:#ff0033;display:grid;place-items:center;flex:none}
+.clc .ic svg{width:20px;height:20px;fill:#fff}
+.clc b{display:block}.clc small{color:var(--mut);display:block;line-height:1.3}
+.vid{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;background:#000;margin-bottom:8px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.my{background:var(--c1);border-radius:20px;padding:12px;margin-bottom:12px}
+.my p{margin:4px 4px 8px;font-weight:600}
+</style>
+<section class="view" id="v-clips">
+<h2>Clips</h2>
+<p class="mut" style="margin:-6px 0 14px;font-size:14px">Короткие видео на YouTube по темам. Смотри с английскими субтитрами, выписывай 2–3 фразы и повторяй вслух.</p>
+<div class="cl" id="clipList"></div>
+<h3 class="s">My clips</h3>
+<p class="mut" style="font-size:14px;margin-top:-4px">Вставь ссылку на YouTube-видео или Shorts, и оно будет здесь, прямо в YAP.</p>
+<form class="add" id="clipForm"><input id="cUrl" placeholder="https://youtube.com/shorts/..." aria-label="YouTube link" autocapitalize="off"><input id="cNote" placeholder="Фраза или заметка" aria-label="Note"><button class="btn l" type="submit">Add clip</button><p id="cErr" style="color:var(--red);font-size:14px;margin:0"></p></form>
+<div id="myClips"></div>
 </section>
 </main>
 </div>
@@ -208,127 +275,13 @@ h3.s{font-family:var(--d);font-size:20px;margin:24px 0 10px}
 <div class="tb"><nav id="nav" role="tablist">
 <button role="tab" data-v="path" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="8" r="2"/></svg>Path</button>
 <button role="tab" data-v="today"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Today</button>
-<button role="tab" data-v="cards"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Cards</button>
-<button role="tab" data-v="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>Quiz</button>
+<button role="tab" data-v="learn"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></svg>Learn</button>
+<button role="tab" data-v="chats"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chats</button>
+<button role="tab" data-v="clips"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>Clips</button>
 <button role="tab" data-v="stats"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Stats</button>
-<button role="tab" data-v="words"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Words</button>
 </nav></div>
 
-<script>
-{
-const KEY='yap.v1',DAY=864e5,INT=[0,1,3,7,14,30,60],TOTAL=84,TXP=10,LVXP=150;
-const dayOf=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
-const today=()=>dayOf(new Date()),kOf=t=>dayOf(new Date(t+DAY/2));
-const SEED=[["gonna","собираюсь (going to)","I'm gonna hit the gym later.","slang"],["wanna","хочу (want to)","Wanna grab some food?","slang"],["What's up?","Как дела? Что нового?","Hey man, what's up?","slang"],["No worries","Без проблем, не за что","Sorry I'm late. — No worries.","slang"],["I'm down","Я в деле, я за","Football tomorrow? — I'm down.","slang"],["hang out","тусоваться, проводить время","Wanna hang out this weekend?","slang"],["legit","реально, по-настоящему","This site is legit good.","slang"],["That's fire","Это огонь","Your new design is fire.","slang"],["No cap","Без шуток, честно","Best workout ever, no cap.","slang"],["lowkey","немного, втайне","I lowkey want to move to LA.","slang"],["Bet","Договорились, окей","See you at 7? — Bet.","slang"],["vibe","атмосфера, настроение","This place has a good vibe.","slang"],["I'm dead","Я умер со смеху","That video... I'm dead.","slang"],["touch grass","выйди на улицу, отлипни от экрана","Bro, go touch grass.","slang"],["say less","понял, можешь не продолжать","Pizza after the gym? — Say less.","slang"],["It's giving...","выглядит как..., даёт вайб...","This logo? It's giving luxury.","slang"],["figure out","разобраться, понять","I'll figure it out.","phrasal verb"],["show up","прийти, появиться","He didn't show up to practice.","phrasal verb"],["work out","тренироваться; получиться","I work out four times a week.","phrasal verb"],["come up with","придумать","I came up with a new logo idea.","phrasal verb"],["I'm looking forward to it","Жду с нетерпением","I'm looking forward to working with you.","work"],["deadline","крайний срок","What's the deadline for the project?","work"],["Let me know","Дай знать, сообщи","Let me know if you have any questions.","work"],["quote","расчёт цены, смета","I'll send you a quote today.","work"],["turnaround time","срок выполнения","The turnaround time is 7 days.","work"],["Sounds good","Звучит отлично, договорились","Call at 5? — Sounds good.","work"],["She lives in Rivne","Она живёт в Ровно (he/she/it + s)","He works as a designer.","grammar"],["Have you ever been to...?","Ты когда-нибудь был в...?","Have you ever been to New York?","grammar"]];
-const PH=[["Phase 1","Zero mistakes","Фундамент без ошибок"],["Phase 2","Talk like a local","Говорю как американец"],["Phase 3","Freedom","Свобода"]];
-const WT=["Present Simple и -s: о себе","Past Simple и неправильные глаголы","Будущее: will, going to, планы","Вопросы, short answers, small talk","Present Perfect vs Past Simple","Фразовые глаголы","Связки: like, you know, I mean","Английский для клиентов","Условные предложения и советы","Сторителлинг как у блогеров","Созвон с клиентом","Финал: видео о себе"];
-const WEEK=[["Sunday","Review + quiz","Пройди квиз и повтори все карточки"],["Monday","Grammar in real talk","Напиши Claude «урок»: 10 фраз на правило недели"],["Tuesday","Slang day","Выучи 5 новых фраз и придумай с каждой предложение"],["Wednesday","English for work","Напиши сообщение клиенту из США и дай проверить"],["Thursday","Accent day","Shadowing: 2 минуты повторяй за носителем"],["Friday","Let's talk","Напиши Claude «поговорим» и проведи диалог"],["Saturday","Movie & YouTube","Разбери сцену на 2–3 минуты, выпиши фразы"]];
-const TASKS=[["Flashcards","Повтори карточки на сегодня",5],["Lesson with Claude","Тема дня сверху",15],["Listen & shadow","Видео или подкаст, повторяй вслух",10],["Speak or write","Голосовое на 1 мин или 3–5 предложений",10]];
-let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const fresh=()=>({cards:SEED.map((c,i)=>({id:'s'+i,en:c[0],ru:c[1],ex:c[2],t:c[3],box:0,due:0})),days:{},xpDay:{},xp:0,reviews:0,start:today()});
-if(!S||!Array.isArray(S.cards))S=fresh();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const addXp=n=>{const k=today();S.xp=Math.max(0,S.xp+n);S.xpDay[k]=Math.max(0,(S.xpDay[k]||0)+n)};
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;const v=speechSynthesis.getVoices().filter(v=>v.lang==='en-US');const best=v.find(x=>/Samantha|Google US|Aaron|Nicky/.test(x.name))||v[0];if(best)u.voice=best;speechSynthesis.speak(u)}catch(e){}};
-const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
-
-const dIdx=()=>Math.round((today()-S.start)/DAY),keyAt=i=>kOf(S.start+i*DAY),dn=k=>(S.days[k]||[]).length;
-function streaks(){let best=0,run=0,prev=null;for(const k of Object.keys(S.days).filter(k=>dn(k)===4).map(Number).sort((a,b)=>a-b)){run=prev!==null&&Math.round((k-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=k}
-let cur=0,t=today();if(dn(t)!==4)t=kOf(t-DAY);while(dn(t)===4){cur++;t=kOf(t-DAY)}return{cur,best}}
-const cps=()=>{let n=0;for(let i=0;i<TOTAL;i++)if(dn(keyAt(i))===4)n++;return n};
-
-function head(){const cp=cps(),p=Math.round(cp/TOTAL*100);
-$('sStreak').textContent=streaks().cur;$('sXp').textContent=S.xp;$('lvPct').textContent=p+'%';$('lvBar').style.width=Math.max(p,2)+'%';
-$('lvLeft').textContent=cp>=TOTAL?'Path complete. Time for the B1 test!':(TOTAL-cp)+' checkpoints to B1';
-$('lvLvl').textContent='Level '+(1+Math.floor(S.xp/LVXP))+' · '+(LVXP-S.xp%LVXP)+' XP to next'}
-
-function renderPath(){const di=dIdx();let h='';
-for(let i=0;i<TOTAL;i++){
-if(i%28===0){const p=PH[i/28];h+=`<div class="unit p${i/28+1}"><small>${p[0]} · недели ${i/7+1}–${i/7+4}</small><b>${p[1]}</b><span style="font-weight:600;font-size:14px">${p[2]}</span></div>`}
-if(i%7===0)h+=`<div class="wk">Week ${i/7+1}<span>${WT[i/7]}</span></div>`;
-const k=keyAt(i),n=dn(k),boss=i%7===6;
-let c=i>di?'n-lock':n===4?'n-done':i===di?'n-today':n>0?'n-part':'n-miss';if(i===di&&n===4)c='n-done n-today';
-const x=Math.round(Math.sin(i*.85)*30)+30,d=new Date(k);
-const lab=i===di?'<span class="you">YOU ARE HERE</span><b>Today</b>':`<b>Day ${i+1}${boss?' · week check':''}</b>`;
-const sub=i>di?d.toLocaleDateString('en-US',{month:'short',day:'numeric'}):n===4?'Cleared':n>0?n+'/4 done':i===di?'0/4 done':'Missed';
-h+=`<div class="nd ${c}${boss?' n-boss':''}" style="margin-left:${x}%"${i===di?' id="here"':''}><button class="dot" data-d="${i}" aria-label="Day ${i+1}">${n===4?'✓':boss?'★':i+1}</button><div class="lab">${lab}<span class="mut">${sub}</span></div></div>`}
-$('path').innerHTML=h+'<div class="fin"><b>B1 unlocked</b><span class="mut">Свободный разговорный американский</span></div>'}
-$('path').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b&&+b.dataset.d===dIdx())show('today')});
-
-function renderToday(){const d=new Date(),w=WEEK[d.getDay()],done=S.days[today()]||[],di=dIdx(),wk=Math.min(11,Math.floor(Math.max(0,di)/7));
-$('dMeta').textContent=`${w[0]} · Day ${di+1}/${TOTAL} · Week ${wk+1}`;$('dTopic').textContent=w[1];$('dTask').textContent=w[2]+'. Тема недели: '+WT[wk]+'.';
-$('dCnt').textContent=done.length+' / 4 done';$('ringC').setAttribute('stroke-dasharray',done.length*25+' 100');$('win').style.display=done.length===4?'block':'none';
-$('tasks').innerHTML=TASKS.map((x,i)=>`<button class="task${done.includes(i)?' done':''}" role="checkbox" aria-checked="${done.includes(i)}" data-i="${i}"><span class="box">${done.includes(i)?'✓':''}</span><div><h3>${x[0]}</h3><p>${x[1]} · ${x[2]} мин</p></div><span class="xp">+${TXP} XP</span></button>`).join('')}
-$('tasks').addEventListener('click',e=>{const el=e.target.closest('.task');if(!el)return;const i=+el.dataset.i,k=today(),a=S.days[k]||[],j=a.indexOf(i);
-if(j<0){a.push(i);addXp(TXP);buzz()}else{a.splice(j,1);addXp(-TXP)}S.days[k]=a;save();renderToday();head()});
-
-let cur=null,shown=false;
-function renderCard(){const t=today(),due=S.cards.filter(c=>c.due<=t);
-if(!due.length){cur=null;$('cardArea').innerHTML='<div class="flash"><div class="en">All done for today</div><div class="ex">Новые карточки появятся завтра. Отметь «Flashcards» во вкладке Today.</div></div>';return}
-cur=due[Math.floor(Math.random()*due.length)];
-$('cardArea').innerHTML=`<div class="flash"><span class="tag">${esc(cur.t||'my phrase')} · ${due.length} left</span><div class="en">${esc(cur.en)}</div>${shown?`<div class="ru">${esc(cur.ru)}</div><div class="ex">${esc(cur.ex||'')}</div>`:''}<button class="say" id="say">${SPK}Listen</button></div>
-<div class="row">${shown?'<button class="btn r" id="g0">Forgot</button><button class="btn" id="g1">Hard</button><button class="btn l" id="g2">Got it</button>':'<button class="btn l" id="flip">Show answer</button>'}</div>
-<p class="mut" style="font-size:14px;margin-top:14px">Сначала вспомни перевод и скажи фразу вслух.</p>`}
-function grade(g){cur.box=g===0?0:g===1?Math.max(1,cur.box):Math.min(cur.box+1,INT.length-1);cur.due=kOf(today()+(g===0?0:INT[cur.box])*DAY);S.reviews++;addXp(g===2?2:1);buzz();shown=false;save();head();renderCard()}
-$('cardArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id;
-if(id==='say'&&cur)speak(cur.en+(shown&&cur.ex?'. '+cur.ex:''));if(id==='flip'){shown=true;renderCard()}if(id[0]==='g'&&id.length===2)grade(+id[1])});
-
-let qn=0,qs=0,qA=null;
-function renderQuiz(){if(S.cards.length<4){$('quizArea').innerHTML='<p class="mut">Нужно минимум 4 фразы.</p>';return}
-const pool=[...S.cards].sort((a,b)=>a.box-b.box||Math.random()-.5).slice(0,Math.max(6,Math.ceil(S.cards.length/2))),c=pool[Math.floor(Math.random()*pool.length)];
-const opts=[c,...S.cards.filter(x=>x.id!==c.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);qA={c,opts};
-$('quizArea').innerHTML=`<p class="mut" style="font-weight:800;margin:0">Q${qn+1} · ${qs} correct · +3 XP each</p><div class="qq">${esc(c.en)}</div>${opts.map((o,i)=>`<button class="qo" data-i="${i}">${esc(o.ru)}</button>`).join('')}<div id="qMore"></div>`}
-$('quizArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.classList.contains('qo')&&!qA.done){qA.done=1;const ok=qA.opts[+b.dataset.i].id===qA.c.id;
-document.querySelectorAll('.qo').forEach((x,i)=>{if(qA.opts[i].id===qA.c.id)x.classList.add('ok')});
-if(!ok){b.classList.add('no');qA.c.box=0;qA.c.due=today()}else{qs++;addXp(3);buzz()}save();head();qn++;
-$('qMore').innerHTML=`<p class="mut">${esc(qA.c.ex||'')}</p><div class="row"><button class="btn" id="qSay">${SPK}Listen</button><button class="btn l" id="qNext">Next</button></div>`}
-if(b.id==='qNext')renderQuiz();if(b.id==='qSay')speak(qA.c.en+'. '+(qA.c.ex||''))});
-
-let cm=new Date();cm.setDate(1);
-function renderStats(){const y=cm.getFullYear(),m=cm.getMonth(),t=today();
-$('mName').textContent=cm.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-const off=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();
-let h=['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+'<div class="c e"></div>'.repeat(off);
-for(let d=1;d<=nd;d++){const k=new Date(y,m,d).getTime(),n=dn(k),xp=S.xpDay[k]||0;h+=`<div class="c l${n}${k===t?' now':''}">${d}${xp?`<small>${xp}</small>`:''}</div>`}
-$('grid').innerHTML=h;const st=streaks();$('kBest').textContent=st.best;$('kDays').textContent=Object.keys(S.days).filter(k=>dn(k)>0).length;$('kRev').textContent=S.reviews;
-const ws=[];for(let i=6;i>=0;i--){const k=kOf(t-i*DAY);ws.push([new Date(k).toLocaleDateString('en-US',{weekday:'short'}),S.xpDay[k]||0,i===0])}
-const mx=Math.max(40,...ws.map(w=>w[1]));$('week').innerHTML=ws.map(w=>`<div${w[2]?' class="t"':''}><span>${w[1]}</span><i style="height:${Math.max(4,Math.round(w[1]/mx*70))}px"></i><span>${w[0]}</span></div>`).join('');
-const own=S.cards.filter(c=>String(c.id)[0]==='u').length,cp=cps();
-const A=[["First step","Первый чекпоинт",cp>=1],["Warm up","Серия 3 дня",st.best>=3],["On fire","Серия 7 дней",st.best>=7],["Locked in","Серия 30 дней",st.best>=30],["Phase 1","28 чекпоинтов",cp>=28],["Phase 2","56 чекпоинтов",cp>=56],["B1 unlocked","Все 84 чекпоинта",cp>=84],["Card shark","100 повторов карточек",S.reviews>=100],["500 XP club","Набери 500 XP",S.xp>=500],["Collector","10 своих фраз",own>=10]];
-$('ach').innerHTML=A.map(a=>`<div class="${a[2]?'got':''}"><b>${a[2]?'✓ ':''}${a[0]}</b>${a[1]}</div>`).join('')}
-$('pm').onclick=()=>{cm.setMonth(cm.getMonth()-1);renderStats()};$('nm').onclick=()=>{cm.setMonth(cm.getMonth()+1);renderStats()};
-$('bkCopy').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='Скопировано. Вставь код в заметки.'}catch(e){$('bkIn').value=code;$('bkIn').select();$('bkMsg').textContent='Код в поле выше: выдели и скопируй вручную.'}};
-$('bkLoad').onclick=()=>{try{const R=JSON.parse(decodeURIComponent(escape(atob($('bkIn').value.trim()))));if(!Array.isArray(R.cards))throw 0;
-R.xpDay=R.xpDay||{};R.xp=R.xp||0;R.reviews=R.reviews||0;R.start=R.start||today();S=R;save();head();renderStats();$('bkIn').value='';$('bkMsg').textContent='Прогресс восстановлен.'}catch(e){$('bkMsg').textContent='Код не подошёл. Проверь, что скопирован целиком.'}};
-
-const LV=['new','learning','learning','known','known','mastered','mastered'];
-const DEL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-function renderList(){const q=$('search').value.trim().toLowerCase(),it=S.cards.filter(c=>!q||(c.en+' '+c.ru).toLowerCase().includes(q));
-$('list').innerHTML=it.map(c=>`<div class="it"><div><b>${esc(c.en)}</b><small>${esc(c.ru)}</small></div><span class="lvl${c.box>=3?' k':''}">${LV[c.box]||''}</span><button class="ib" data-s="${esc(c.id)}" aria-label="Listen">${SPK}</button><button class="ib" data-x="${esc(c.id)}" aria-label="Delete">${DEL}</button></div>`).join('')||'<p class="mut">Nothing found.</p>'}
-$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.s){const c=S.cards.find(x=>x.id===b.dataset.s);if(c)speak(c.en)}if(b.dataset.x){S.cards=S.cards.filter(x=>x.id!==b.dataset.x);save();head();renderList()}});
-$('search').addEventListener('input',renderList);
-$('addForm').addEventListener('submit',e=>{e.preventDefault();const en=$('fEn').value.trim(),ru=$('fRu').value.trim();
-if(!en||!ru){$('err').textContent='Впиши фразу и перевод';return}
-S.cards.unshift({id:'u'+Date.now(),en,ru,ex:$('fEx').value.trim(),t:'my phrase',box:0,due:0});['fEn','fRu','fEx'].forEach(i=>$(i).value='');$('err').textContent='';save();head();renderList()});
-['fEn','fRu'].forEach(i=>$(i).addEventListener('input',()=>$('err').textContent=''));
-
-function show(v){document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));
-document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0);
-if(v==='path'){renderPath();const h=$('here');if(h)h.scrollIntoView({block:'center'})}if(v==='today')renderToday();if(v==='cards'){shown=false;renderCard()}if(v==='quiz')renderQuiz();if(v==='stats')renderStats();if(v==='words')renderList()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
-
-head();renderPath();setTimeout(()=>{const h=$('here');if(h)h.scrollIntoView({block:'center'})},60);
-let lastDay=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==lastDay){lastDay=today();head();show(document.querySelector('#nav [aria-selected=true]').dataset.v)}});
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-$('inst').onclick=()=>$('inst').style.display='none';if(!standalone){$('inst').style.display='block';setTimeout(()=>$('inst').style.display='none',9000)}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-try{speechSynthesis.getVoices()}catch(e){}
-}
-</script>
+<script src="slang.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
