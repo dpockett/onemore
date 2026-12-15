@@ -965,6 +965,6 @@ if(active){renderWork();show('work');awake(true);try{const r=JSON.parse(localSto
 init();
 }
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update()})});var hadC=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadC&&!rl){rl=true;location.reload()}})});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}</script>
 </body>
 </html>
