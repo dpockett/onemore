@@ -374,7 +374,7 @@ const DAYS_A={
  mon:{d:'Mon',t:'Upper Power',full:'Chest · back · shoulders · arms · abs',c:'var(--mon)',ex:[['Overhead Slam','2 × 5'],['Barbell Bench Press','3 × 6–10'],['Pull-Ups','3 × 6–10'],['Smith Shoulder Press','3 × 8–12'],['Chest-Supported Row','3 × 8–12'],['Cable Lateral Raise','3 × 10–15'],['Overhead Cable Extension','2 × 10–12'],['Preacher Curl','2 × 8–12'],['Cable Crunch','3 × 10–15']]},
  tue:{d:'Tue',t:'Lower Power',full:'Jumps · quads · hamstrings · calves · abs',c:'var(--tue)',ex:[['Box Jump','3 × 3'],['Hack Squat / Leg Press','3 × 8–12'],['Romanian Deadlift','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Leg Extension','2 × 10–15'],['Standing Calf Raise','2 × 10–15'],['Hanging Leg Raise','3 × 10–15']]},
  thu:{d:'Thu',t:'Upper Build',full:'Chest · back · delts · arms · abs',c:'var(--thu)',ex:[['Incline Smith Press','3 × 6–10'],['Lat Pulldown','3 × 8–12'],['DB Lateral Raise','3 × 10–15'],['Low-to-High Cable Fly','2 × 10–15'],['Reverse Pec Deck','3 × 10–15'],['Spider Curl','2 × 10–12'],['EZ-Bar Skull Crusher','2 × 10–12'],['Cable Crunch','3 × 10–15']]},
- fri:{d:'Fri',t:'Legs + Shoulders',full:'Jumps · legs · shoulders · arms · abs',c:'var(--fri)',ex:[['Broad Jump','3 × 3'],['Bulgarian Split Squat','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Seated DB Shoulder Press','2 × 8–12'],['Seated Cable Lateral Raise','3 × 10–15'],['Reverse Pec Deck','2 × 10–15'],['Hammer Curl','2 × 10–12'],['Triceps Pushdown','2 × 10–12'],['Standing Calf Raise','2 × 10–15'],['Hanging Leg Raise','3 × 10–15']]}
+ fri:{d:'Fri',t:'Legs + Shoulders',full:'Jumps · legs · shoulders · arms · abs',c:'var(--fri)',ex:[['Broad Jump','3 × 3'],['Bulgarian Split Squat','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Seated DB Shoulder Press','2 × 8–12'],['Incline Side-Lying Lateral Raise','3 × 10–15'],['Reverse Pec Deck','2 × 10–15'],['Hammer Curl','2 × 10–12'],['Triceps Pushdown','2 × 10–12'],['Standing Calf Raise','2 × 10–15'],['Hanging Leg Raise','3 × 10–15']]}
 };
 const PROGS={athlete:{n:'ATHLETE',sub:'Upper · Lower · Upper · Lower',d:DAYS_A},jacob:{n:'PPL × UL',sub:'Jacob',d:DAYS_J}};
 let PROG=(()=>{try{return localStorage.getItem('gymlog-prog')||'athlete'}catch(e){return 'athlete'}})();if(!PROGS[PROG])PROG='athlete';
@@ -533,6 +533,12 @@ IMG["Lying Leg Curl"]="lying-leg-curls";
 IMG["Nordic Curl"]="natural-glute-ham-raise";
 IMG["Seated Calf Raise"]="seated-calf-raise";
 IMG["Barbell Squat"]="barbell-squat";
+E["Incline Side-Lying Lateral Raise"]=["Махи лежачи боком на похилій лаві", "Плечі", ["Середня дельта"], "x", ["Лава 30–45°, ляж на неї боком, плечем упрись у спинку. Гантель у верхній руці перед тілом.", "Піднімай руку в сторону до рівня трохи вище плеча, лікоть злегка зігнутий, ведеш ліктем.", "Опускай повільно 2–3 сек аж до розтягу внизу. Зроби всі повтори, потім інша рука."], ["Розгойдуєшся корпусом — лава якраз прибирає читинг, лежи нерухомо.", "Заважка гантель і коротка амплітуда — бери легшу, рух повний."]];
+MU["Incline Side-Lying Lateral Raise"]=[["sdelt"], ["fdelt","traps"]];
+IMG["Incline Side-Lying Lateral Raise"]="one-arm-incline-lateral-raise";
+PG["Incline Side-Lying Lateral Raise"]="Добирай до 15 на кожну руку з повною амплітудою → гантель на 1–2 кг важча.";
+FX["Incline Side-Lying Lateral Raise"]="Лежиш боком на похилій — корпус не рухається. Вгору ліктем до рівня плеча, вниз 3 сек до розтягу.";
+
 IMG["Bulgarian Split Squat"]="split-squat-with-dumbbells";
 IMG["Hip Thrust"]="barbell-hip-thrust";
 IMG["Ab Crunch Machine"]="ab-crunch-machine";
