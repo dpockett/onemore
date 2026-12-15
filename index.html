@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ONE MORE</title>
+<meta name="claude:search" content="ONE MORE is a personal gym workout tracker app in the style of Strong, built for a phone. You start the day's workout from a four-day push, pull, legs and upper program, tick each set with its weight and reps while a rest timer counts down, and get a summary with personal records. An exercise library shows an animated start-and-finish photo demo and a front and back muscle map, technique steps and common mistakes for every movement; a calendar marks training days in colour by workout type, and a progress view charts the best set of each exercise. Dark, sporty app look with condensed type and a red accent.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ONE MORE">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#000000);--card:light-dark(#f4f5f7,#111214);--card2:light-dark(#e9ebef,#1d1f24);--ink:light-dark(#0a0a0a,#ffffff);--mut:light-dark(#6b6f78,#8c909a);--line:light-dark(#e3e5ea,#24262c);--acc:#2f6bff;--sec:#8db4ff;--fig:light-dark(#b8bcc6,#5a5f6b);--fig2:light-dark(#dcdee3,#2c2f37);--mon:#2f6bff;--tue:#00a2ff;--thu:#1d3fbf;--fri:#6b8cff;--ok:#2f6bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%);background-attachment:fixed}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:0 16px;font-weight:600;background:var(--card2)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.muted{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{if(!localStorage.getItem('om-seeded')){var a=JSON.parse(localStorage.getItem('gymlog-sessions')||'[]'),S=[{"date": "2026-12-14", "day": "mon", "dur": 5568, "ex": [{"n": "Overhead Slam", "sets": [{"r": "5", "w": "6"}, {"r": "5", "w": "6"}, {"r": "5", "w": "6"}]}, {"n": "Barbell Bench Press", "sets": [{"r": "8", "w": "60"}, {"r": "8", "w": "70"}, {"r": "8", "w": "70"}]}, {"n": "Pull-Ups", "sets": [{"r": "8", "w": "0"}, {"r": "8", "w": "0"}, {"r": "8", "w": "0"}]}, {"n": "Smith Shoulder Press", "sets": [{"r": "8", "w": "17.5"}, {"r": "8", "w": "17.5"}, {"r": "8", "w": "17.5"}]}, {"n": "Cable Lateral Raise", "sets": [{"r": "15", "w": "10"}, {"r": "15", "w": "10"}, {"r": "15", "w": "10"}]}, {"n": "Reverse Pec Deck", "sets": [{"r": "12", "w": "57"}, {"r": "15", "w": "57"}]}, {"n": "Hanging Leg Raise", "sets": [{"r": "12", "w": "0"}, {"r": "12", "w": "0"}]}], "id": "smxne913thyy1", "ts": 1797260085209}, {"date": "2026-12-15", "day": "tue", "dur": 4384, "ex": [{"n": "Box Jump", "sets": [{"r": "3", "w": "50"}, {"r": "3", "w": "50"}, {"r": "3", "w": "50"}]}, {"n": "Hack Squat / Leg Press", "sets": [{"r": "12", "w": "90"}, {"r": "12", "w": "90"}, {"r": "12", "w": "90"}]}, {"n": "Romanian Deadlift", "sets": [{"r": "12", "w": "25"}, {"r": "12", "w": "25"}, {"r": "12", "w": "25"}]}, {"n": "Seated Leg Curl", "sets": [{"r": "12", "w": "36"}, {"r": "10", "w": "36"}]}, {"n": "Leg Extension", "sets": [{"r": "15", "w": "84"}, {"r": "15", "w": "84"}]}, {"n": "Standing Calf Raise", "sets": [{"r": "15", "w": "15"}]}, {"n": "Cable Crunch", "sets": [{"r": "12", "w": "70"}, {"r": "12", "w": "70"}]}, {"n": "Hanging Leg Raise", "sets": [{"r": "15", "w": "0"}, {"r": "15", "w": "0"}]}], "id": "smxoq09fyg3s0", "ts": 1797340297678}];S.forEach(function(s){if(!a.some(function(x){return x.id===s.id}))a.push(s)});localStorage.setItem('gymlog-sessions',JSON.stringify(a));localStorage.setItem('om-seeded','1')}}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;margin:4px 0 12px}
+.top h1{font-size:30px;letter-spacing:.01em}
+.pbadge{display:inline-block;vertical-align:middle;font:700 14px/1 Barlow,sans-serif;color:#fff;background:var(--acc);border-radius:8px;padding:5px 8px;margin-left:4px;letter-spacing:.04em}
+.top .sub{color:var(--mut);font-size:15px}
+.om{width:30px;height:30px;border-radius:8px;flex:none;border:1px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+</style>
+<div class="top"><div><div class="sub" id="hello" style="display:flex;align-items:center;gap:8px">Сьогодні</div><h1 id="ttl">Тренування</h1></div><span class="pill" id="streak"><i></i><span>0 тижнів поспіль</span></span></div>
+
+<!-- ============ TODAY ============ -->
+<style>
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.wd{text-align:center;font-size:12px;color:var(--mut);font-weight:600;padding:2px 0}
+.wd b{display:grid;place-items:center;width:38px;height:38px;margin:4px auto 0;border-radius:50%;font:700 19px/1 "Barlow Condensed",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.wd i{display:block;width:8px;height:8px;border-radius:50%;margin:4px auto 0;background:transparent}
+.wd.today b{background:var(--acc);border-color:var(--acc);color:#fff}.wd.today{color:var(--ink)}
+.psw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.psw button{min-height:40px;border-radius:10px;background:transparent;font-size:15px}
+.psw button[aria-pressed=true]{background:var(--acc);color:#fff}
+.psw small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.dsw{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-bottom:12px}
+.dsw button{width:48px;height:48px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:24px;line-height:1}
+.dsw .mid{text-align:center}
+.dsw .mid b{display:block;font:700 20px/1.2 "Barlow Condensed",sans-serif}
+.dsw .dots{display:flex;gap:6px;justify-content:center;margin-top:5px}
+.dsw .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dsw .dots i.on{background:var(--acc);width:18px;border-radius:4px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 20px 20px;color:#fff;background:#000 center/cover no-repeat;margin-bottom:14px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 40px -20px color-mix(in srgb,var(--acc) 60%,transparent)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,.92) 100%)}
+.hero>*{position:relative}
+.hero .tag{position:absolute;top:16px;left:16px;background:var(--acc);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.ring{position:absolute;top:12px;right:12px;width:62px;height:62px}
+.ring svg{width:62px;height:62px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 17px "Barlow Condensed",sans-serif}
+.ring small{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-size:11px;opacity:.85}
+.hero .k{font-weight:600;opacity:.85;font-size:15px}
+.hero h2{font-size:50px;margin:2px 0 6px}
+.hero .m{opacity:.9;font-size:15px}
+.hero svg.fig{position:absolute;right:-6px;bottom:-4px;width:46%;max-width:210px;height:auto;opacity:.9}
+.hero button{margin-top:16px;background:var(--acc);color:#fff;font-size:18px;min-height:56px;padding:0 26px;position:relative;border-radius:16px;width:100%;box-shadow:0 8px 24px -8px var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);min-height:40px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.chips button i{width:10px;height:10px;border-radius:50%}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:10px;overflow:hidden}
+.plan .th{width:60px;height:60px;border-radius:14px}
+.plan button{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:none;border-radius:0;border-top:1px solid var(--line);padding:8px 14px;text-align:left;min-height:64px}
+.plan button:first-child{border-top:0}
+.plan svg{width:56px;height:46px;background:var(--card2);border-radius:10px}
+.plan b{display:block;font-size:16px}
+.plan small{color:var(--mut);font-size:13px}
+.plan .tg{color:var(--acc);font-size:13px;font-weight:700;background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:999px;padding:4px 10px;white-space:nowrap}
+</style>
+<section id="v-today">
+ <div class="week" id="week"></div>
+ <div class="psw" id="progSw"></div>
+ <button class="rulesBtn" data-rules><span>📖</span><span><b>Правила</b><small>Вага, прогрес і відпочинок між підходами</small></span><i>›</i></button>
+ <div class="dsw" id="dayChips"></div>
+ <div class="hero" id="hero"></div>
+ <div class="plan" id="plan"></div>
+</section>
+
+<!-- ============ ACTIVE WORKOUT ============ -->
+<style>
+.wk-head{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wk-head h2{font-size:30px}
+.wk-head .clock{display:none;font:800 26px "Barlow Condensed",sans-serif;color:var(--acc)}
+.wk-head button{background:var(--acc);color:#fff;border-radius:999px;padding:0 22px;box-shadow:0 8px 20px -8px var(--acc)}
+.date{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:40px;padding:0 10px;font-size:16px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px 8px 12px;margin-top:14px}
+.ex .tgt,.ex .sh,.ex .sets,.ex .exa{margin-left:6px;margin-right:6px}
+.exh{position:relative;display:flex;align-items:flex-end;width:100%;height:130px;padding:12px 14px;text-align:left;border-radius:16px;overflow:hidden;background:#000;color:#fff}
+.exh .ban{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.exh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.85))}
+.exh>span{position:relative;z-index:1}
+.exh svg{width:54px;height:44px;flex:none;background:var(--card2);border-radius:10px}
+.exh b{display:block;font:700 24px/1.05 "Barlow Condensed",sans-serif;color:#fff}
+.exh small{color:rgba(255,255,255,.8);font-size:13px;font-weight:500}
+.exh .info{position:absolute;top:10px;right:10px;z-index:1;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.rulesBtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;color:var(--ink)}
+.rulesBtn>span:first-child{font-size:22px}.rulesBtn b{display:block;font-size:16px}.rulesBtn small{color:var(--mut);font-size:12.5px}.rulesBtn i{margin-left:auto;font-style:normal;font-size:22px;color:var(--mut)}
+.rl h3{font-size:19px;margin:18px 0 8px}.rl ul{margin:0;padding-left:18px}.rl li{margin:6px 0;line-height:1.4}.rl .rt{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:12px;overflow:hidden}.rl .rt div{padding:9px 12px;border-bottom:1px solid var(--line)}.rl .rt div:nth-last-child(-n+2){border-bottom:0}.rl .rt .t{font:800 18px "Barlow Condensed",sans-serif;color:var(--acc);text-align:right}.rl .ex1{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.hero .wub{background:rgba(0,0,0,.45);box-shadow:none;border:1px solid rgba(255,255,255,.35);min-height:48px;font-size:16px;margin-top:14px;backdrop-filter:blur(6px)}.hero .wub+#start{margin-top:8px}
+.wrw{display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;border-top:1px solid var(--line)}.wrw:first-child{border-top:0}.wrw>button:first-child{border-top:0!important}.stl .wrw .wck{display:flex;align-items:center;justify-content:center;justify-self:center;border-top:0;width:40px;height:40px;min-height:40px;border-radius:50%;background:var(--line);color:var(--mut);font-size:18px;padding:0}.stl .wrw.dn .wck{background:var(--acc);color:#fff}.wrw.dn b{opacity:.55;text-decoration:line-through}
+.wu .stl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:14px}.wu h3{margin-top:18px}.wu .ex1{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wrow .rulesBtn{padding:10px 12px;gap:10px}
+.fx{font-size:13.5px;line-height:1.4;color:var(--ink);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:10px;padding:7px 10px;margin:6px 0 4px}.fx p{margin:0}.fx p+p{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.08)}.fx.big{font-size:15px;margin:14px 0 0}
+.tgt{font-size:13px;color:var(--mut);margin:8px 0 2px}
+.sh,.st{display:grid;grid-template-columns:30px minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr) 44px;gap:6px;align-items:center}
+.sh{font-size:12px;color:var(--mut);font-weight:600;margin-top:6px;text-align:center}
+.st{margin-top:6px;border-radius:12px;padding:2px 0;transition:background .2s}
+.st .n{text-align:center;font:700 18px "Barlow Condensed",sans-serif;color:var(--mut)}
+.st .prev{text-align:center;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st input{width:100%;min-height:42px;border:0;border-radius:10px;background:var(--card2);text-align:center;font-size:17px;font-weight:600}
+.st .ck{width:44px;height:42px;padding:0;border-radius:10px;background:var(--card2);display:grid;place-items:center}
+.st .ck svg{width:20px;height:20px;stroke:var(--mut)}
+.st.done{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.st.done input{background:transparent}
+.st.done .ck{background:var(--ok)}.st.done .ck svg{stroke:#fff}
+.exa{display:flex;gap:8px;margin-top:8px}
+.exa button{flex:1;min-height:40px;font-size:15px;background:var(--card2)}
+.cancel{width:100%;margin-top:18px;background:transparent;color:var(--acc);border:1px solid var(--line)}
+.rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 12px;display:none;align-items:center;gap:10px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rest.on{display:none}
+.rest .tm{font:800 28px "Barlow Condensed",sans-serif;min-width:64px}
+.rest .bar{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.rest .bar i{display:block;height:100%;background:var(--acc);width:100%}
+.rest button{min-height:38px;padding:0 10px;background:color-mix(in srgb,var(--bg) 18%,transparent);color:var(--bg);font-size:14px}
+</style>
+<section id="v-work" hidden>
+ <div class="wk-head"><div><h2 id="wkT"></h2><span class="clock" id="clock">0:00</span></div><button id="finish">Завершити</button></div>
+ <input type="date" id="wkDate" class="date" aria-label="Дата тренування">
+ <div class="wrow"><button class="rulesBtn" id="wuW"><span>🔥</span><span><b>Розминка</b><small>По пунктах</small></span></button><button class="rulesBtn" data-rules><span>📖</span><span><b>Правила</b><small>Вага і відпочинок</small></span></button></div>
+ <div id="exs"></div>
+ <button class="cancel" id="cancelWk">Скасувати тренування</button>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<style>
+.heat{background:#000;border:1px solid var(--line);border-radius:22px;padding:14px 14px 12px;margin-bottom:12px;color:#fff}
+:root[data-theme=light] .heat{background:#0e0f12}
+.hh{display:flex;justify-content:space-between;align-items:center}
+.hh h2{font:700 26px "Barlow Condensed",sans-serif;color:#fff}
+.hh button{width:36px;min-height:36px;padding:0;border-radius:50%;background:#1d1f24;color:#fff;margin-left:6px;font-size:18px}
+.hsub{font-size:13px;color:#8c909a;margin:2px 0 8px}
+.hwrap{overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hmon{position:relative;height:16px;font-size:11px;color:#8c909a;font-family:ui-monospace,Menlo,monospace}
+.hmon span{position:absolute;top:0}
+.hm{display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;grid-auto-columns:13px;gap:3px}
+.hm i{border-radius:3px;background:#1d2230}
+.hm i.f{opacity:.45}
+.hm i.on{box-shadow:0 0 6px -1px var(--dc);background:var(--dc)}
+.hm i.t{outline:1.5px solid #fff;outline-offset:1px}
+.hm i.x{visibility:hidden}
+.heat .legend{color:#8c909a}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px}
+.calh{display:flex;justify-content:space-between;align-items:center}
+.calh h2{font-size:28px;text-transform:capitalize}
+.calh button{width:44px;padding:0;font-size:22px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px;text-align:center}
+.grid .dn{font-size:12px;color:var(--mut);font-weight:600}
+.grid button{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:transparent;font-weight:600;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.grid button.on{background:var(--dc);color:#fff;box-shadow:0 6px 14px -6px var(--dc)}
+.grid button.today{outline:2px solid var(--ink);outline-offset:-2px}
+.grid button.sel{outline:3px solid var(--acc);outline-offset:-3px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:50%}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.kpi b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--acc)}
+.kpi span{font-size:13px;color:var(--mut)}
+.sess{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--dc);border-radius:18px;padding:14px;margin-top:10px}
+.sess h3{font-size:22px}
+.sess .meta{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.sess .l{font-size:15px;padding:5px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.sess .l span:last-child{color:var(--mut);text-align:right}
+.sess .acts{display:flex;gap:8px;margin-top:10px}
+.sess .acts button{flex:1;min-height:40px}
+.sess .acts .del{color:var(--acc)}
+.empty{color:var(--mut);text-align:center;padding:26px 10px}
+</style>
+<section id="v-cal" hidden>
+ <div class="heat">
+  <div class="hh"><h2 id="hy"></h2><div><button id="hyP" aria-label="Попередній рік">‹</button><button id="hyN" aria-label="Наступний рік">›</button></div></div>
+  <div class="hsub" id="hsub"></div>
+  <div class="hwrap" id="hwrap"><div class="hmon" id="hmon"></div><div class="hm" id="hm"></div></div>
+  <div class="legend" id="hleg"></div>
+ </div>
+ <div class="cal">
+  <div class="calh"><button id="pm" aria-label="Попередній місяць">‹</button><h2 id="mt"></h2><button id="nm" aria-label="Наступний місяць">›</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="legend" id="legend"></div>
+ </div>
+ <div class="kpis"><div class="kpi"><b id="kM">0</b><span>за місяць</span></div><div class="kpi"><b id="kW">0/4</b><span>цей тиждень</span></div><div class="kpi"><b id="kA">0</b><span>усього</span></div></div>
+ <div id="dayList"></div>
+</section>
+
+<!-- ============ EXERCISES ============ -->
+<style>
+.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;font-size:16px;margin-bottom:10px}
+.lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.card{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;padding:0;background:#000;text-align:left;color:#fff;border:1px solid var(--line)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.9))}
+.card span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1}
+.card b{display:block;font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.card small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.card .jp,.card .inp{position:absolute;top:10px;right:10px;z-index:1;font-style:normal;font-size:11px;font-weight:800;background:var(--acc);border-radius:999px;padding:3px 8px}.card .inp{top:auto;bottom:auto;right:auto;left:10px;top:36px;background:#fff;color:#000}
+.card .xi{position:absolute;left:0;right:0;top:0;aspect-ratio:3/2;background-color:#111;background-size:500% 800%;background-repeat:no-repeat}
+.card:has(.xi){background:#16171b}
+.chips.sub button{min-height:34px;font-size:14px;background:transparent}.chips.sub button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.more{grid-column:1/-1;min-height:52px;background:var(--card);border:1px solid var(--line);color:var(--acc)}
+.xd .f{position:absolute;inset:0;background-image:var(--u);background-size:500% 800%;background-repeat:no-repeat;background-color:#000}
+.xd .f.b{animation:flip 2.4s ease-in-out infinite}
+.card em{position:absolute;top:10px;left:10px;z-index:1;font-style:normal;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);border-radius:999px;padding:3px 9px}
+</style>
+<section id="v-lib" hidden>
+ <input class="search" id="q" type="search" placeholder="Пошук вправи" aria-label="Пошук вправи">
+ <div class="chips" id="mChips"></div>
+ <div class="chips sub" id="sgChips" hidden></div>
+ <div class="muted" id="libCount" style="font-size:13px;margin:2px 2px 0"></div>
+ <div class="lib" id="libList"></div>
+</section>
+
+<!-- ============ STRETCH ============ -->
+<style>
+.rt{position:relative;display:block;width:100%;min-height:150px;border-radius:24px;overflow:hidden;background:#000 center/cover;color:#fff;text-align:left;padding:16px;margin-top:12px;border:1px solid var(--line)}
+.rt::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 70%,rgba(0,0,0,.2))}
+.rt>*{position:relative}
+.rt .bd{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.rt .bd.now{background:var(--acc)}
+.rt h3{font-size:30px;margin:8px 0 4px}
+.rt p{margin:0;font-size:14px;opacity:.85}
+.stl{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:12px}
+.stl button{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:none;border-radius:0;border-top:1px solid var(--line);padding:8px 14px;text-align:left;min-height:72px}
+.stl button:first-child{border-top:0}
+.stl img{width:64px;height:56px;object-fit:cover;border-radius:12px}
+.stl b{display:block}.stl small{color:var(--mut);font-size:13px}
+.stl .tg{color:var(--acc);font-weight:700;font-size:13px;white-space:nowrap}
+.go{width:100%;margin-top:14px;min-height:56px;background:var(--acc);color:#fff;font-size:18px;border-radius:16px;box-shadow:0 8px 24px -8px var(--acc)}
+.back{background:none;padding:0 4px;color:var(--acc);min-height:40px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:12px;font-size:15px;color:var(--mut)}
+.tip b{color:var(--ink)}
+.pl{text-align:center}
+.pl .tm{font:800 64px/1 "Barlow Condensed",sans-serif;color:var(--acc);margin:10px 0 2px}
+.pl .side{font-weight:700;color:var(--mut);min-height:24px}
+.pl .bar2{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0}
+.pl .bar2 i{display:block;height:100%;background:var(--acc)}
+.pl .ctl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;margin-top:12px}
+.pl .ctl button{min-height:52px}
+.pl .ctl .pp{background:var(--acc);color:#fff}
+</style>
+<section id="v-str" hidden>
+ <div id="strHome"></div>
+ <div id="strList" hidden></div>
+</section>
+
+<!-- ============ PROGRESS ============ -->
+<style>
+.sel{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;font-size:17px;font-weight:600}
+.box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;margin-top:12px}
+.box h3{font-size:22px;margin-bottom:8px}
+#chart{width:100%;height:200px;display:block}
+.wb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:120px}
+.wb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut);gap:4px}
+.wb i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--acc);min-height:4px}
+.wb b{font-size:13px;color:var(--ink)}
+.prs .l{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.prs .l:first-of-type{border-top:0}
+.prs .l b{color:var(--acc);white-space:nowrap}
+</style>
+<section id="v-prog" hidden>
+ <select id="exSel" class="sel" aria-label="Вправа"></select>
+ <div class="kpis"><div class="kpi"><b id="pBest">—</b><span>рекорд, кг</span></div><div class="kpi"><b id="p1rm">—</b><span>≈ 1ПМ, кг</span></div><div class="kpi"><b id="pN">0</b><span>тренувань</span></div></div>
+ <div class="box"><h3>Найкращий підхід</h3><svg id="chart" role="img" aria-label="Графік найкращої ваги"></svg></div>
+ <div class="box"><h3>Тренувань на тиждень</h3><div class="wb" id="wbars"></div></div>
+ <div class="box prs"><h3>Твої рекорди</h3><div id="prList"></div></div>
+</section>
+<p class="muted" style="font-size:13px;margin-top:16px" id="storeNote"></p>
+</div>
+
+<!-- ============ SHEET (exercise detail / summary) ============ -->
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:none}
+.scrim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;background:var(--bg);border-radius:26px 26px 0 0;max-height:92vh;overflow:auto;padding:10px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s ease}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet .close{position:sticky;top:0;float:right;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:20px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:6px 0 14px;overflow:hidden}
+.demo{position:relative;aspect-ratio:3/2;background:#000}.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.demo img.b{animation:flip 2.4s ease-in-out infinite}@keyframes flip{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}.demo .ph{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;border-radius:8px;padding:3px 8px}
+.th{width:56px;height:56px;object-fit:cover;border-radius:12px;flex:none;background:var(--card2)}
+.sheet h2{font-size:34px}
+.mmap{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 10px 6px}
+.mmap svg{width:100%;height:auto;max-height:260px}
+.mleg{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--mut);margin-top:8px}.mleg span{display:flex;align-items:center;gap:6px}.mleg i{width:10px;height:10px;border-radius:50%}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.vids .yt{margin-top:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.tags span{background:var(--card2);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.sheet h3{font-size:22px;margin:16px 0 8px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:8px 0}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.bad li{list-style:none;padding:6px 0 6px 26px;position:relative}
+.bad{padding:0;margin:0}
+.bad li::before{content:"✕";position:absolute;left:0;color:var(--acc);font-weight:700}
+.yt{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;min-height:50px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.hist .l{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.sum{text-align:center;padding:6px 0 10px}
+.sum h2{font-size:40px}
+.sum .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.sum .big div{background:var(--card);border-radius:16px;padding:12px 4px}
+.sum .big b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif}
+.sum .big span{font-size:13px;color:var(--mut)}
+.sum .pr{background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:16px;padding:10px 14px;text-align:left;margin-top:8px;font-size:15px}
+.sum button{width:100%;background:var(--acc);color:#fff;margin-top:16px;min-height:52px;font-size:18px}
+</style>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Деталі"><div class="grab"></div><button class="close" id="closeS" aria-label="Закрити">✕</button><div id="sheetBody"></div></div>
+
+<!-- rest timer -->
+<div class="rest" id="rest" role="timer"><span class="tm" id="restT">2:00</span><div class="bar"><i id="restB"></i></div><button id="rM">−15</button><button id="rP">+15</button><button id="rS">Далі</button></div>
+
+<!-- ============ TAB BAR ============ -->
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs button{background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding-inline:0;color:var(--mut);min-height:54px;padding:4px 0}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--acc)}
+.tabs button[aria-selected=true] svg{background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:999px;width:52px;padding:3px 0;box-sizing:content-box}
+.tabs svg{padding:3px 0;box-sizing:content-box}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:600;z-index:60;display:none}
+</style>
+<nav class="tabs" role="tablist"><div class="in">
+ <button role="tab" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Тренування</button>
+ <button role="tab" data-v="cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Календар</button>
+ <button role="tab" data-v="lib" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M12 14l-4 6M12 14l4 6M7 10l5-2 5 2"/></svg>Вправи</button>
+ <button role="tab" data-v="str" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M4 9h16M12 9v5M12 14l-5 6M12 14l5 6"/></svg>Розтяжка</button>
+ <button role="tab" data-v="prog" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Прогрес</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= DATA ================= */
+const DAYS_J={
+ mon:{d:'Mon',t:'Push + Abs',full:'Chest · shoulders · triceps · abs',c:'var(--mon)',ex:[['Incline DB Press','3 × 5–10'],['Barbell Bench Press','3 × 5–8'],['Low-to-High Cable Fly','2 × 8–12'],['Cable Lateral Raise','3 × 8–12'],['Triceps Pushdown','2 × 8–12'],['Overhead Cable Extension','2 × 8–12'],['Cable Crunch','2 × 8–12'],['Hanging Leg Raise','2 × 8–12']]},
+ tue:{d:'Tue',t:'Pull',full:'Back · delts · biceps',c:'var(--tue)',ex:[['Lat Pulldown','3 × 5–10'],['Chest-Supported Row','3 × 6–10'],['Single-Arm Cable Row','2 × 8–12'],['Reverse Pec Deck','2 × 10–15'],['DB Lateral Raise','2 × 10–15'],['DB Shrug','2 × 10–15'],['Preacher Curl','2 × 6–10'],['Hammer Curl','2 × 8–12']]},
+ thu:{d:'Thu',t:'Legs + Speed',full:'Jumps · legs · abs',c:'var(--thu)',ex:[['Box Jump','3 × 3'],['Broad Jump','3 × 3'],['Hack Squat / Leg Press','3 × 5–10'],['Romanian Deadlift','3 × 6–10'],['Seated Leg Curl','2 × 6–10'],['Leg Extension','2 × 8–12'],['Standing Calf Raise','2 × 8–12'],['Cable Crunch','2 × 8–12'],['Hanging Leg Raise','2 × 8–12']]},
+ fri:{d:'Fri',t:'Upper',full:'Back · chest · shoulders · arms',c:'var(--fri)',ex:[['Pull-Ups','3 × 5–10'],['Incline Smith Press','3 × 5–10'],['Smith Shoulder Press','3 × 6–10'],['DB Lateral Raise','3 × 10–15'],['Spider Curl','3 × 8–12'],['EZ-Bar Skull Crusher','3 × 8–12'],['Reverse Barbell Curl','2 × 10–15']]}
+};
+const PG={"Overhead Slam": "Коли всі 5 кидків швидкі й сильні — бери м’яч на 2 кг важчий. Повільно летить — м’яч заважкий.", "One-Arm Med Ball Slam": "Коли всі кидки швидкі на обидві руки — м’яч на 1–2 кг важчий.", "Box Jump": "Всі 3 × 3 легко й м’яко — тумба на 5–10 см вища. Приземляєшся в глибокий присід — зависоко.", "Broad Jump": "Бий свій рекорд довжини. Кожен стрибок на максимум, повний відпочинок між підходами.", "Barbell Bench Press": "Спершу добирай повтори до верху діапазону в усіх підходах (10, 10, 10) → +2,5 кг. Повтори впадуть до 6–7 — знову набираєш.", "Incline Smith Press": "Спершу добирай повтори до верху діапазону в усіх підходах → +2,5 кг.", "Incline DB Press": "Спершу добирай повтори до верху діапазону в усіх підходах → наступна пара гантелей (+2 кг на руку).", "Smith Shoulder Press": "Спершу добирай повтори до верху діапазону в усіх підходах (12, 12, 12) → +2,5 кг.", "Pull-Ups": "Без ваги добирай до 10 у всіх підходах → вішай 2,5–5 кг на пояс. Не виходить 6 — гравітрон.", "Chest Dips": "Добирай до 12 у всіх підходах → вішай 2,5–5 кг на пояс.", "Lat Pulldown": "Спершу добирай повтори до верху діапазону в усіх підходах → +1 плитка (5 кг). Вага не має тягнути тебе вгору — повна амплітуда.", "Chest-Supported Row": "Спершу добирай повтори до верху діапазону в усіх підходах → +2,5 кг або наступна гантеля. Груди не відриваються.", "Single-Arm Cable Row": "Спершу добирай повтори до верху діапазону в усіх підходах → +1 плитка.", "Cable Lateral Raise": "Добирай до 15 повторів з чистою технікою → +1 плитка. Махи ростуть повільно — це нормально.", "Seated Cable Lateral Raise": "Добирай до 15 повторів → +1 плитка. Головне — без розгойдування.", "DB Lateral Raise": "Добирай до 15 → гантель на 1–2 кг важча. Почав читингувати — повертай легшу.", "Reverse Pec Deck": "Добирай до 15 повторів з паузою → +1 плитка.", "Low-to-High Cable Fly": "Добирай до 15 повторів → +1 плитка. Руки не згинай більше, щоб «дожати».", "Pec Deck": "Добирай до верху діапазону → +1 плитка.", "Overhead Cable Extension": "Добирай до 12 у всіх підходах → +1 плитка.", "Triceps Pushdown": "Добирай до верху діапазону → +1 плитка. Лікті притиснуті.", "EZ-Bar Skull Crusher": "Добирай до 12 → +2,5 кг (по 1,25 кг з боків).", "Preacher Curl": "Добирай до 12 → +2,5 кг або +1 плитка. Повна амплітуда важливіша за вагу.", "Spider Curl": "Добирай до 12 → гантелі на 1–2 кг важчі.", "Hammer Curl": "Добирай до 12 → гантелі на 2 кг важчі.", "Reverse Barbell Curl": "Добирай до 15 → +2,5 кг.", "DB Shrug": "Добирай до 15 з паузою вгорі → гантелі на 2–4 кг важчі.", "Hack Squat / Leg Press": "Спершу добирай повтори до верху діапазону в усіх підходах (12, 12, 12) → +5–10 кг. Глибина не зменшується.", "Romanian Deadlift": "Спершу добирай повтори до верху діапазону в усіх підходах → +5 кг. Спина рівна — важливіше за вагу.", "Seated Leg Curl": "Спершу добирай повтори до верху діапазону в усіх підходах → +1 плитка.", "Lying Leg Curl": "Спершу добирай повтори до верху діапазону в усіх підходах → +1 плитка.", "Leg Extension": "Добирай до 15 з паузою вгорі → +1 плитка.", "Bulgarian Split Squat": "Спершу добирай повтори до верху діапазону в усіх підходах на кожну ногу → гантелі на 2 кг важчі.", "Hip Thrust": "Спершу добирай повтори до верху діапазону в усіх підходах з паузою вгорі → +5–10 кг.", "Standing Calf Raise": "Добирай до 15 з паузою внизу → +5 кг або +1 плитка.", "Cable Crunch": "Добирай до 15 → +1 плитка.", "Hanging Leg Raise": "Добирай до 15 без розгойдування → піднімай прямі ноги вище або повільніше вниз (4 сек).", "Pallof Press": "Добирай до 12 з паузою 2 сек → +1 плитка.", "Plank": "Додавай 10 сек щотижня до 60 сек → потім диск на спину.", "Trap Bar Deadlift": "Спершу добирай повтори до верху діапазону в усіх підходах → +5 кг.", "Nordic Curl": "Опускайся повільніше й нижче щотижня. Вийшло 6 повних — додай підхід."};
+const pgOf=n=>PG[n]||(/Jump/.test(n)?PG['Box Jump']:/Slam|Throw|Pass/.test(n)?PG['Overhead Slam']:/Pull-?Up|Chin|Dip/.test(n)?PG['Chest Dips']:/Lateral|Raise|Fly|Pec Deck|Curl|Extension|Pushdown|Kickback|Shrug|Crunch/.test(n)?'Добирай до верху діапазону з чистою технікою → трохи більша вага (+1 плитка або наступна гантеля).':'Спершу добирай повтори до верху діапазону в усіх підходах → +2,5 кг (ноги +5 кг) або наступна гантеля.');
+const FX={"Overhead Slam": "Тягнись угору на носки → удар усім тілом униз, прес стиснутий.", "Barbell Bench Press": "Лопатки зведені, гриф до низу грудей за 2–3 сек, пауза 1 сек на грудях, жим вибухово.", "Incline DB Press": "Лава 30°, гантелі опускай глибоко до розтягу грудей за 2–3 сек, жим угору.", "Pull-Ups": "Повний вис унизу, тягни ліктями до ребер, груди до турніка, вниз 2–3 сек.", "Smith Shoulder Press": "Лава майже вертикально, гриф до підборіддя, вгорі лікті не блокуй — напруга не зникає.", "Cable Lateral Raise": "Ведеш ліктем убік до рівня плеча, вниз 2–3 сек, корпус нерухомий.", "Reverse Pec Deck": "Груди притиснуті, руки майже прямі, розводь назад, пауза 1 сек у кінці.", "Overhead Cable Extension": "Лікті над головою не розходяться, опускай глибоко за голову — трицепс у розтягненні.", "Preacher Curl": "Опускай до майже прямої руки за 3 сек, внизу не розслабляйся, нагорі стисни.", "Box Jump": "У «см» пиши висоту тумби. Приземлення м’яке, у неглибокий присід. З тумби сходь, а не стрибай.", "Hack Squat / Leg Press": "Глибоко, п’яти притиснуті, вниз 2–3 сек, вгорі без паузи.", "Romanian Deadlift": "Таз назад, спина рівна, гриф по ногах до сильного розтягу задньої поверхні.", "Seated Leg Curl": "Нахили корпус уперед — сильніше розтягнення. Згинай до кінця, вниз 3 сек.", "Leg Extension": "Сідниці в сидінні, вгорі стисни квадрицепс 1 сек, вниз повільно.", "Standing Calf Raise": "Внизу пауза 2 сек у розтягненні, вгору на максимум, без пружини.", "Cable Crunch": "Скручуй ребра до таза, руками не тягни, внизу стисни прес.", "Hanging Leg Raise": "Без розгойдування, підкручуй таз угору, вниз повільно.", "Incline Smith Press": "Лава 30°, гриф до верху грудей за 2–3 сек, лікті ~45°.", "Lat Pulldown": "Груди вперед, тягни ліктями до ребер, вгорі повністю розтягни спину.", "Chest-Supported Row": "Груди не відриваються, ліктями назад, зведи лопатки, внизу повне розтягнення.", "DB Lateral Raise": "Легка вага, лікті трохи зігнуті, убік до плеча, вниз 2–3 сек, без ривків.", "Low-to-High Cable Fly": "Руки трохи зігнуті й зафіксовані, зводь знизу до рівня підборіддя, стисни 1 сек.", "Spider Curl": "Грудьми на похилій, руки вертикально, повністю розгинай унизу, стисни вгорі.", "EZ-Bar Skull Crusher": "Лікті нерухомі, гриф за голову для розтягнення, вниз 2–3 сек.", "DB Shrug": "Плечі прямо до вух, пауза 1 сек, повільно вниз. Без обертань.", "Broad Jump": "У «см» пиши найкращу довжину стрибка. Замах руками, вибух уперед, м’яке приземлення.", "Bulgarian Split Squat": "Корпус трохи вперед, опускайся глибоко за 2–3 сек, тисни передньою п’ятою.", "Hip Thrust": "Підборіддя до грудей, таз угору до прямої лінії, стисни сідниці 1 сек.", "Seated Cable Lateral Raise": "Сидячи, без розгойдування, рука убік до плеча, вниз повільно.", "Hammer Curl": "Лікті біля корпусу, без розгойдування, вниз 2–3 сек.", "Reverse Barbell Curl": "Хват зверху, лікті біля корпусу, вниз 3 сек — горять передпліччя."};
+const DAYS_A={
+ mon:{d:'Mon',t:'Upper Power',full:'Chest · back · shoulders · arms',c:'var(--mon)',ex:[['Overhead Slam','2 × 5'],['Barbell Bench Press','3 × 6–10'],['Pull-Ups','3 × 6–10'],['Smith Shoulder Press','3 × 8–12'],['Cable Lateral Raise','3 × 10–15'],['Reverse Pec Deck','2 × 10–15'],['Overhead Cable Extension','2 × 10–12'],['Preacher Curl','2 × 8–12']]},
+ tue:{d:'Tue',t:'Lower Power',full:'Quads · hamstrings · calves · abs',c:'var(--tue)',ex:[['Box Jump','3 × 3'],['Hack Squat / Leg Press','3 × 8–12'],['Romanian Deadlift','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Leg Extension','2 × 10–15'],['Standing Calf Raise','2 × 10–15'],['Cable Crunch','2 × 10–15'],['Hanging Leg Raise','2 × 10–15']]},
+ thu:{d:'Thu',t:'Upper Build',full:'Chest · back · delts · arms',c:'var(--thu)',ex:[['Incline Smith Press','3 × 6–10'],['Lat Pulldown','3 × 8–12'],['Chest-Supported Row','2 × 8–12'],['DB Lateral Raise','3 × 10–15'],['Low-to-High Cable Fly','2 × 10–15'],['Spider Curl','2 × 10–12'],['EZ-Bar Skull Crusher','2 × 10–12'],['DB Shrug','2 × 12–15']]},
+ fri:{d:'Fri',t:'Lower + Arms',full:'Legs · glutes · delts · arms',c:'var(--fri)',ex:[['Broad Jump','3 × 3'],['Bulgarian Split Squat','3 × 8–12'],['Hip Thrust','2 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Seated Cable Lateral Raise','3 × 10–15'],['Hammer Curl','2 × 10–12'],['Reverse Barbell Curl','2 × 10–15'],['Standing Calf Raise','2 × 10–15']]}
+};
+const PROGS={athlete:{n:'ATHLETE',sub:'Upper · Lower · Upper · Lower',d:DAYS_A},jacob:{n:'PPL × UL',sub:'Jacob',d:DAYS_J}};
+let PROG=(()=>{try{return localStorage.getItem('gymlog-prog')||'athlete'}catch(e){return 'athlete'}})();if(!PROGS[PROG])PROG='athlete';
+let DAYS=PROGS[PROG].d;
+const DK=['mon','tue','thu','fri'];
+const cue=(n,tg)=>(E[n]&&E[n][1]==='Атлетизм')||/Jump|Slam|Chest Pass|Plyo|Throw/.test(n)?'вибухово, не до відмови':/сек|side/.test(tg)?'під контролем':(E[n]&&E[n][1]==='Прес')||/Crunch|Leg Raise/.test(n)||ISO.test(n)?'останній підхід — до відмови':/× ?[34]–[56]\b/.test(tg)?'важко, 1–2 повтори в запасі':'1–2 повтори в запасі';
+/* name: [ua, group, muscles, anim, steps, mistakes] */
+const E={
+'Incline DB Press':['Жим гантелей на похилій лаві','Груди',['Верх грудей','Передня дельта','Трицепс'],'incline',['Лава 30–45°, лопатки зведені й притиснуті до лави.','Опускай гантелі повільно до рівня грудей, лікті приблизно 45° до тулуба.','Вижимай угору, не б’ючи гантелі одна об одну.'],['Кут лави занадто високий — працюють плечі, а не груди.','Неповна амплітуда внизу.']],
+'Barbell Bench Press':['Жим штанги лежачи','Груди',['Груди','Трицепс','Передня дельта'],'bench',['Лопатки зведені й притиснуті до лави, стопи впираються в підлогу.','Хват трохи ширший за плечі, опускай гриф повільно до середини грудей.','Вижимай угору вибухово, не відриваючи таз. Працюй зі страхувальником або в стійці зі стоперами.'],['Гриф відбивається від грудей.','Лікті розведені на 90° — навантаження на плечі.']],
+'Machine Chest Press':['Жим у тренажері на груди','Груди',['Груди','Трицепс'],'mpress',['Сидіння так, щоб ручки були на рівні середини грудей.','Груди вперед, лопатки зведені.','Вижми, не випрямляючи лікті до замку, повільно повертай.'],['Плечі піднімаються до вух.','Кидаєш вагу назад без контролю.']],
+'Low-to-High Cable Fly':['Зведення в кросовері знизу вгору','Груди',['Верх грудей'],'fly',['Блоки внизу, крок уперед, легкий нахил корпусу.','Руки трохи зігнуті, кут у ліктях не змінюється.','Веди руки знизу вгору до рівня підборіддя і стисни груди.'],['Згинаєш лікті — виходить жим.','Занадто велика вага.']],
+'Cable Lateral Raise':['Відведення руки на блоці','Плечі',['Середня дельта'],'lat',['Стань боком до блоку, ручка в дальній руці.','Піднімай руку в сторону до рівня плеча, лікоть трохи зігнутий.','Повільно опускай, корпус не розгойдується.'],['Ривки корпусом.','Підйом вище плеча — вмикається трапеція.']],
+'Triceps Pushdown':['Розгинання рук на блоці вниз','Руки',['Трицепс'],'pushdown',['Лікті притиснуті до боків.','Розгинай руки вниз до повного випрямлення.','Повільно повертай до кута 90°.'],['Лікті ходять уперед-назад.','Тиснеш вагою тіла, нахиляючись.']],
+'Overhead Cable Extension':['Розгинання рук з-за голови на блоці','Руки',['Трицепс (довга голова)'],'ohext',['Стань спиною до блоку, канат за головою.','Лікті дивляться вперед-угору і не рухаються.','Розгинай руки над головою, внизу — повне розтягнення.'],['Лікті розходяться в сторони.','Неповне розтягнення.']],
+'Cable Crunch':['Скручування на блоці','Прес',['Прямий м’яз живота'],'crunch',['На колінах, канат біля голови.','Скручуйся, зводячи ребра до таза.','Стегна нерухомі, повільно повертайся вгору.'],['Тягнеш руками.','Сідаєш на п’яти — рухаються стегна, а не прес.']],
+'Hanging Leg Raise':['Підйом ніг у висі','Прес',['Прес','Згиначі стегна'],'legraise',['Вис на турніку, корпус нерухомий.','Піднімай ноги, підкручуючи таз угору.','Повільно опускай без розгойдування.'],['Розгойдування.','Таз не підкручується — працюють лише стегна.']],
+'Lat Pulldown':['Тяга верхнього блоку','Спина',['Найширші','Біцепс'],'pulldown',['Хват трохи ширший за плечі, стегна під валиками.','Тягни лікті вниз до боків, гриф — до верху грудей.','Вгорі повністю випрями руки.'],['Сильно відхиляєшся назад.','Тягнеш за голову.']],
+'Chest-Supported Row':['Тяга з упором грудьми','Спина',['Середина спини','Найширші','Задня дельта'],'row',['Ляж грудьми на похилу лаву.','Тягни лікті назад і вгору, зводь лопатки.','Внизу повністю розтягнися.'],['Відриваєш груди від лави.','Тягнеш руками, а не спиною.']],
+'Single-Arm Cable Row':['Тяга блоку однією рукою','Спина',['Найширші'],'crow',['Сидячи, ручка в одній руці.','Тягни лікоть назад уздовж тіла.','Вперед — дай лопатці розтягнутися.'],['Скручуєш корпус.','Короткий рух.']],
+'Reverse Pec Deck':['Зворотні розведення в тренажері','Плечі',['Задня дельта'],'reardelt',['Обличчям до тренажера, ручки на рівні плечей.','Розводь руки назад, ведучи ліктями.','Повільно повертай.'],['Думаєш про лопатки, а не про лікті.','Ривки.']],
+'Preacher Curl':['Згинання рук на лаві Скотта','Руки',['Біцепс'],'preacher',['Пахва щільно на краю подушки.','Опускай гантель майже до повного випрямлення.','Згинай, не відриваючи руку від подушки.'],['Неповне опускання.','Допомагаєш плечем.']],
+'Hammer Curl':['Молоткові згинання','Руки',['Брахіаліс','Біцепс','Передпліччя'],'curl',['Нейтральний хват, долоні дивляться одна на одну.','Лікті біля боків.','Піднімай до плеча, повільно опускай.'],['Розгойдування.','Лікті йдуть уперед.']],
+'Box Jump':['Стрибки на тумбу','Ноги',['Вибуховість','Квадрицепс','Сідниці'],'box',['Стань за 30 см від тумби.','Різкий замах руками і стрибок угору.','М’яко приземлись на всю стопу, вниз — кроком.'],['Зістрибуєш назад — навантаження на ахілл.','Занадто висока тумба.']],
+'Broad Jump':['Стрибок у довжину з місця','Ноги',['Вибуховість','Сідниці','Задня поверхня'],'broad',['Ноги на ширині плечей.','Замах руками назад і вибух уперед.','Приземлення м’яке, коліна над носками.'],['Коліна заходять всередину при приземленні.','Стрибки без відпочинку.']],
+'Hack Squat / Leg Press':['Гак-присід або жим ногами','Ноги',['Квадрицепс','Сідниці'],'squat',['Спина щільно до спинки, стопи на ширині плечей.','Опускайся глибоко, коліна йдуть за носками.','Вибухово вгору, коліна не до замку.'],['Таз відривається від спинки внизу.','Коліна заходять всередину.']],
+'Romanian Deadlift':['Румунська тяга','Ноги',['Задня поверхня стегна','Сідниці'],'rdl',['Гриф біля ніг, коліна трохи зігнуті.','Відводь таз назад зі рівною спиною до розтягнення.','Повертайся, штовхаючи таз уперед.'],['Кругла спина.','Присідаєш замість нахилу.']],
+'Seated Leg Curl':['Згинання ніг сидячи','Ноги',['Задня поверхня стегна'],'legcurl',['Валик над п’ятами, коліна на осі тренажера.','Згинай ноги до кінця.','Повільно розгинай.'],['Таз відривається від сидіння.','Половинна амплітуда.']],
+'Leg Extension':['Розгинання ніг у тренажері','Ноги',['Квадрицепс'],'legext',['Коліна на осі тренажера, валик над щиколотками.','Розгинай ноги до кінця, пауза 1 сек.','Повільно опускай.'],['Кидаєш вагу.','Неповне розгинання.']],
+'Standing Calf Raise':['Підйом на носки стоячи','Ноги',['Литки'],'calf',['Носки на краю платформи.','Опусти п’яти до максимального розтягнення, пауза.','Піднімайся якомога вище.'],['Пружиниш без паузи.','Згинаєш коліна.']],
+'Pull-Ups':['Підтягування','Спина',['Найширші','Біцепс'],'pullup',['Хват трохи ширший за плечі.','Тягни груди до перекладини, лікті вниз.','Опускайся до повного випрямлення рук.'],['Розгойдування.','Половинні повтори.']],
+'Incline Smith Press':['Жим у Сміті на похилій лаві','Груди',['Верх грудей','Передня дельта'],'incline',['Лава 30°, гриф над верхом грудей.','Опускай до верху грудей.','Вижимай угору.'],['Гриф іде до шиї.','Таз відривається від лави.']],
+'Smith Shoulder Press':['Жим у Сміті сидячи на плечі','Плечі',['Передня й середня дельта','Трицепс'],'spress',['Лава під Смітом зі спинкою майже вертикально, гриф перед обличчям.','Опускай гриф до рівня підборіддя або верху грудей.','Вижимай угору майже до випрямлення рук, не відриваючи спину.'],['Сильний прогин у попереку.','Опускаєш гриф лише до лоба — неповна амплітуда.']],
+'Seated DB Shoulder Press':['Жим гантелей сидячи','Плечі',['Передня й середня дельта','Трицепс'],'spress',['Спинка вертикально, гантелі на рівні вух.','Вижимай угору майже до з’єднання.','Опускай до рівня підборіддя.'],['Сильний прогин у попереку.','Неповна амплітуда.']],
+'DB Lateral Raise':['Махи гантелями в сторони','Плечі',['Середня дельта'],'lat',['Легка вага, лікті трохи зігнуті.','Піднімай у сторони до рівня плечей.','Повільно опускай 2–3 секунди.'],['Розгойдування.','Занадто важка вага.']],
+'Reverse Barbell Curl':['Згинання штанги зворотним хватом (передпліччя)','Руки',['Плечопроменевий м’яз','Передпліччя','Біцепс'],'x',['Хват зверху на ширині плечей, лікті біля корпусу.','Згинай руки, кисті прямі, не розгойдуйся.','Повільно опускай до випрямлення.'],['Згинаєш кисті вниз.','Закидаєш вагу корпусом.']],
+'One-Arm Med Ball Slam':['Кидок м’яча об підлогу однією рукою','Атлетизм',['Найширші','Плечі','Трицепс','Кор','Вибуховість'],'x',['Слембол 3–5 кг в одній руці, ноги на ширині плечей.','Підніми м’яч над головою прямою рукою, потягнись угору.','Вибухово кинь його об підлогу біля стопи тієї ж руки — тягни рукою і корпусом униз, ніби б’єш. Підбери, 5 кидків, потім інша рука.'],['Кидаєш без ривка корпусом — тільки рукою.','Кругла спина, коли підбираєш м’яч.','Занадто важкий м’яч — зникає швидкість.']],
+'Med Ball Scoop Throw':['Вибуховий кидок м’яча вгору','Атлетизм',['Сідниці','Ноги','Плечі','Вибуховість'],'x',['Слембол 4–6 кг у руках між ногами, ноги трохи ширше плечей, напівприсід, спина рівна.','Вибухово розігнись ногами й тазом і прямими руками закинь м’яч якомога вище — тіло тягнеться вгору, можна піднятись на носки.','Відійди, дай м’ячу впасти, підбери і наступний кидок. Біля стіни можна кидати вгору об стіну.'],['Кидаєш руками, а не ногами й тазом.','Кругла спина в нижній точці.','Кидки без паузи — кожен має бути на максимум.']],
+'Med Ball Wall Chest Throw':['Кидок м’яча від грудей у стіну','Атлетизм',['Груди','Трицепс','Вибуховість'],'x',['Стань за 1–2 м від стіни, слембол або медбол біля грудей, коліна трохи зігнуті.','Вибухово кинь м’яч у стіну від грудей, розгинаючи руки й подаючись усім тілом уперед.','Підбери м’яч (слембол не відскакує), стань у стійку і наступний кидок. Кожен — на максимум.'],['Кидаєш повільно, як звичайний жим.','Робиш кидки без паузи — губиться сила кожного кидка.','Занадто важкий м’яч: бери 4–6 кг, щоб летів швидко.']],
+'Plyo Push-Up':['Вибухові віджимання','Атлетизм',['Груди','Трицепс','Вибуховість'],'x',['Упор лежачи, руки трохи ширше плечей, тіло рівне.','Опустись і вибухово відштовхнись так, щоб долоні відірвались від підлоги.','М’яко приземлись на зігнуті руки й одразу наступний повтор. Кожен — на максимум.'],['Провисає поперек або таз.','Робиш повільно, як звичайні віджимання — губиться вибуховість.','Жорстке приземлення на прямі руки.']],
+'Medicine Ball Chest Pass':['Кидок медбола від грудей','Атлетизм',['Груди','Трицепс','Вибуховість'],'x',['Стань перед стіною або партнером, медбол біля грудей.','Вибухово виштовхни м’яч уперед, розгинаючи руки й подаючись тілом.','Злови, скинь швидкість і повтори. Кожен кидок — на максимум.'],['Кидаєш повільно, як звичайний жим.','Робиш забагато повторів — губиться вибуховість.']],
+'Pallof Press':['Палоф-прес (антиротація)','Прес',['Кор','Косі м’язи'],'x',['Стань боком до блоку, ручка біля грудей двома руками.','Виштовхни руки вперед і не дай корпусу повернутися, 2 сек пауза.','Поверни ручку до грудей. Зроби на обидва боки.'],['Корпус повертається за блоком.','Занадто велика вага.']],
+'Trap Bar Deadlift':['Станова тяга з трап-грифом','Ноги',['Сідниці','Квадрицепс','Задня поверхня стегна'],'x',['Стань у центр трап-грифа, візьмись за ручки, спина рівна.','Вибухово відштовхни підлогу ногами і встань повністю.','Опускай під контролем, спина рівна. Кожен повтор — максимально швидко вгору.'],['Кругла спина.','Ривок руками замість ніг.']],
+'Overhead Slam':['Кидок слембола об підлогу двома руками','Атлетизм',['Кор','Найширші','Плечі','Вибуховість'],'x',['Слембол 6–10 кг у двох руках, ноги на ширині плечей.','Підніми м’яч над головою прямими руками і потягнись угору, можна на носки.','Вибухово кинь його об підлогу перед собою: прес, найширші й руки б’ють разом униз. Підбери з рівною спиною і наступний кидок.'],['Кидаєш тільки руками, без корпусу.','Повільний темп — губиться сила.','Кругла спина, коли підбираєш м’яч.']],
+'Plank':['Планка','Прес',['Кор','Прес'],'x',['Упрись на передпліччя й носки, тіло рівне від голови до п’ят.','Напруж прес і сідниці, не провисай у попереку.','Тримай 30–45 секунд, дихай рівно.'],['Таз провисає вниз.','Таз задертий угору.']],
+'Spider Curl':['Спайдер-керл (згинання на похилій лаві животом вниз)','Руки',['Біцепс (коротка голова)'],'x',['Ляж грудьми на похилу лаву або лаву Скотта з іншого боку, руки звисають вертикально.','Згинай руки, не рухаючи плечима, і стисни біцепс угорі.','Повільно опускай до повного випрямлення.'],['Підключаєш плечі й піднімаєш лікті.','Не опускаєш до кінця.']],
+'Seated DB Curl':['Згинання з гантелями сидячи','Руки',['Біцепс'],'seatcurl',['Сидячи, спина рівна, лікті біля боків.','Згинай руки, розвертаючи долоні вгору.','Повільно опускай до кінця.'],['Розгойдування корпусом.','Неповне випрямлення.']],
+'EZ-Bar Skull Crusher':['Французький жим з EZ-грифом','Руки',['Трицепс'],'skull',['Лежачи, руки над плечима.','Опускай гриф за голову, згинаючи лише лікті.','Розгинай угору.'],['Лікті розходяться.','Рухаються плечі.']]
+};
+let PLANX=[...new Set(['mon','tue','thu','fri'].flatMap(k=>DAYS[k].ex.map(x=>x[0])))];
+const GROUPS=['Топ Джейкоба','Недооцінені','Усі','Груди','Спина','Плечі','Руки','Ноги','Прес','Атлетизм'];
+
+const MU={
+'Incline DB Press':[['chest','fdelt'],['tri']],'Machine Chest Press':[['chest'],['tri','fdelt']],'Barbell Bench Press':[['chest'],['tri','fdelt']],'Low-to-High Cable Fly':[['chest'],['fdelt']],
+'Cable Lateral Raise':[['sdelt'],['traps']],'Triceps Pushdown':[['tri'],[]],'Overhead Cable Extension':[['tri'],[]],'Cable Crunch':[['abs'],['obl']],
+'Hanging Leg Raise':[['abs','hipf'],['obl','fore']],'Lat Pulldown':[['lats'],['bi','mback','rdelt']],'Chest-Supported Row':[['mback','lats'],['rdelt','bi']],
+'Single-Arm Cable Row':[['lats'],['mback','bi']],'Reverse Pec Deck':[['rdelt'],['mback','traps']],'Preacher Curl':[['bi'],['fore']],'Hammer Curl':[['bi','fore'],[]],
+'Box Jump':[['quad','glute','calf'],['ham']],'Broad Jump':[['glute','quad'],['ham','calf']],'Hack Squat / Leg Press':[['quad','glute'],['ham']],
+'Romanian Deadlift':[['ham','glute'],['lback']],'Seated Leg Curl':[['ham'],['calf']],'Leg Extension':[['quad'],[]],'Standing Calf Raise':[['calf'],[]],
+'Pull-Ups':[['lats'],['bi','mback']],'Incline Smith Press':[['chest','fdelt'],['tri']],'Seated DB Shoulder Press':[['fdelt','sdelt'],['tri','traps']],'Smith Shoulder Press':[['fdelt','sdelt'],['tri','traps']],
+'DB Lateral Raise':[['sdelt'],['traps']],'Seated DB Curl':[['bi'],['fore']],'Spider Curl':[['bi'],['fore']],'Medicine Ball Chest Pass':[['chest','tri'],['fdelt']],'Plyo Push-Up':[['chest','tri'],['fdelt','abs']],'Med Ball Wall Chest Throw':[['chest','tri'],['fdelt','abs']],'One-Arm Med Ball Slam':[['lats','fdelt','abs'],['tri','obl']],'Med Ball Scoop Throw':[['glute','quad','ham'],['fdelt','lback','traps']],'Pallof Press':[['obl','abs'],[]],'Trap Bar Deadlift':[['glute','quad','ham'],['lback','traps']],'Overhead Slam':[['abs','lats'],['fdelt','tri']],'Plank':[['abs'],['obl']],'Reverse Barbell Curl':[['fore','bi'],[]],'EZ-Bar Skull Crusher':[['tri'],[]]};
+/* muscle map: front & back */
+function muscleMap(n,mm){
+ const m=mm||MU[n]||[[],[]];const col=k=>m[0].includes(k)?'var(--acc)':m[1].includes(k)?'var(--sec)':'var(--fig2)';
+ const F=[['traps','M54,25 L66,32 L56,33 Z'],['fdelt','M60,33 C66,31 71,34 70,41 C69,45 66,46 64,44 C63,39 61,36 60,33 Z'],['sdelt','M70,35 C74,37 76,42 74,48 C72,46 70,44 70,41 Z'],['chest','M51,34 C58,32 63,34 64,42 C63,50 57,53 51,52 Z'],['bi','M65,47 C70,46 74,50 73,60 C72,66 67,66 66,62 C64,56 64,51 65,47 Z'],['fore','M67,66 C72,65 76,70 76,80 C75,88 71,90 70,88 C68,80 67,72 67,66 Z'],['abs','M51.5,54 H58 V61 H51.5 Z M51.5,62.5 H58 V69.5 H51.5 Z M51.5,71 H58 V78 H51.5 Z M51.5,79.5 H58 V87 H51.5 Z'],['obl','M59.5,55 C63,56 65,60 64.5,70 C64,79 62,85 59.5,87 Z'],['hipf','M52,89 L60,87 C59,92 57,96 54,98 Z'],['quad','M53,96 C58,89 67,92 67,106 C67,120 64,132 59,135 C55,130 52,114 53,96 Z'],['calf','M56,142 C61,141 65,146 64,158 C63,168 60,172 58,170 C56,162 55,150 56,142 Z']];
+ const B=[['lats','M57,44 C65,47 67,56 63,72 L52,78 L52,56 Z'],['mback','M51,38 L58,40 L57,52 L51,56 Z'],['traps','M50,23 L56,25 L68,32 L59,38 L50,50 Z'],['rdelt','M61,33 C67,31 72,35 71,42 C70,46 66,46 64,43 C63,39 62,36 61,33 Z'],['sdelt','M71,35 C74,37 76,42 74,48 C72,46 71,44 71,42 Z'],['tri','M65,46 C70,45 74,50 73,60 C72,66 67,66 66,62 C64,56 64,50 65,46 Z'],['fore','M67,66 C72,65 76,70 76,80 C75,88 71,90 70,88 C68,80 67,72 67,66 Z'],['lback','M51,74 H56 V88 H51 Z'],['glute','M51,88 C59,86 67,90 66,100 C64,107 56,107 51,104 Z'],['ham','M53,108 C59,105 66,109 65,122 C64,131 60,135 58,135 C55,128 52,118 53,108 Z'],['calf','M55,141 C61,138 66,144 65,156 C64,166 60,170 57,168 C55,160 54,150 55,141 Z']];
+ const side=(arr)=>arr.map(([k,dd])=>`<path d="${dd}" fill="${col(k)}"/>`).join('');
+ const body=(arr,lbl)=>`<svg viewBox="0 0 100 182" role="img" aria-label="${lbl}"><ellipse cx="50" cy="13" rx="8.5" ry="10.5" fill="var(--fig2)"/><rect x="46" y="21" width="8" height="8" rx="3" fill="var(--fig2)"/><g>${side(arr)}</g><g transform="translate(100,0) scale(-1,1)">${side(arr)}</g><circle cx="27" cy="94" r="3.6" fill="var(--fig2)"/><circle cx="73" cy="94" r="3.6" fill="var(--fig2)"/><ellipse cx="39.5" cy="177" rx="5" ry="3" fill="var(--fig2)"/><ellipse cx="60.5" cy="177" rx="5" ry="3" fill="var(--fig2)"/><text x="50" y="181" font-size="0">.</text></svg>`;
+ return `<div class="mmap">${body(F,'Спереду')}${body(B,'Ззаду')}</div><div class="mleg"><span><i style="background:var(--acc)"></i>Основні</span><span><i style="background:var(--sec)"></i>Допоміжні</span></div>`;
+}
+const IMG={"Incline DB Press": "incline-dumbbell-press", "Machine Chest Press": "leverage-chest-press", "Barbell Bench Press": "barbell-bench-press", "Low-to-High Cable Fly": "low-cable-crossover", "Cable Lateral Raise": "standing-low-pulley-deltoid-raise", "Triceps Pushdown": "triceps-pushdown", "Overhead Cable Extension": "cable-rope-overhead-triceps-extension", "Cable Crunch": "cable-crunch", "Hanging Leg Raise": "hanging-leg-raise", "Lat Pulldown": "wide-grip-lat-pulldown", "Chest-Supported Row": "dumbbell-incline-row", "Single-Arm Cable Row": "seated-one-arm-cable-pulley-rows", "Reverse Pec Deck": "reverse-machine-flyes", "Preacher Curl": "one-arm-dumbbell-preacher-curl", "Hammer Curl": "hammer-curls", "Box Jump": "front-box-jump", "Broad Jump": "standing-long-jump", "Hack Squat / Leg Press": "hack-squat", "Romanian Deadlift": "romanian-deadlift", "Seated Leg Curl": "seated-leg-curl", "Leg Extension": "leg-extensions", "Standing Calf Raise": "standing-calf-raises", "Pull-Ups": "pullups", "Incline Smith Press": "smith-machine-incline-bench-press", "Seated DB Shoulder Press": "seated-dumbbell-press", "Smith Shoulder Press": "smith-machine-overhead-shoulder-press", "DB Lateral Raise": "side-lateral-raise", "Seated DB Curl": "seated-dumbbell-curl", "Spider Curl": "spider-curl", "Medicine Ball Chest Pass": "medicine-ball-chest-pass", "Plyo Push-Up": "plyo-push-up", "Med Ball Wall Chest Throw": "medicine-ball-chest-pass", "Med Ball Scoop Throw": "mb-scoop-throw", "One-Arm Med Ball Slam": "mb-one-arm-slam", "Pallof Press": "pallof-press", "Trap Bar Deadlift": "trap-bar-deadlift", "Overhead Slam": "overhead-slam", "Plank": "plank", "Reverse Barbell Curl": "reverse-barbell-curl", "EZ-Bar Skull Crusher": "ez-bar-skullcrusher"};
+/* Jacob's library */
+E["Pec Deck"]=["Пек-дек (зведення в тренажері)", "Груди", ["Груди"], "x", ["Сидіння так, щоб ручки були на рівні середини грудей.", "Руки трохи зігнуті, груди вперед, лопатки зведені.", "Зводь руки до кінця, повільно розводь до повного розтягнення."], ["Ручки опускаються занадто низько — навантаження йде з грудей.", "Згинаєш лікті сильніше в кінці руху."]];
+E["Flat DB Press"]=["Жим гантелей лежачи", "Груди", ["Груди", "Трицепс", "Передня дельта"], "x", ["Лопатки зведені, стопи на підлозі.", "Опускай гантелі до рівня грудей, лікті ~45° до тулуба.", "Вижимай угору, зводячи гантелі над грудьми."], ["Лікті розведені на 90°.", "Коротка амплітуда внизу."]];
+E["Chest Dips"]=["Віджимання на брусах (груди)", "Груди", ["Низ грудей", "Трицепс"], "x", ["Нахил корпусу вперед, лікті трохи в сторони.", "Опускайся до легкого розтягнення грудей.", "Вижимай угору без ривків."], ["Занадто глибоко — болять плечі.", "Корпус вертикально — працює лише трицепс."]];
+E["Cable Crossover"]=["Зведення в кросовері зверху вниз", "Груди", ["Низ і середина грудей"], "x", ["Блоки вгорі, крок уперед.", "Руки трохи зігнуті, зводь їх униз перед собою.", "Повільно повертай до розтягнення."], ["Згинаєш лікті — виходить жим.", "Ривки корпусом."]];
+E["Machine Shoulder Press"]=["Жим на плечі в тренажері", "Плечі", ["Передня й середня дельта", "Трицепс"], "x", ["Ручки на рівні підборіддя, спина притиснута.", "Вижимай угору майже до випрямлення рук.", "Опускай повільно до повної амплітуди."], ["Прогин у попереку.", "Опускаєш лише наполовину."]];
+E["Seated Cable Lateral Raise"]=["Махи в сторони на блоці сидячи", "Плечі", ["Середня дельта"], "x", ["Сидячи боком до блоку, рука перед тілом.", "Піднімай руку в сторону до рівня плеча.", "Повільно опускай, тримаючи натяг."], ["Підключаєш корпус.", "Піднімаєш вище плеча."]];
+E["Face Pull"]=["Тяга канату до обличчя", "Плечі", ["Задня дельта", "Верх спини"], "x", ["Канат на рівні очей, хват зверху.", "Тягни до обличчя, розводячи кінці канату.", "Лікті високо, повільно повертай."], ["Лікті опускаються вниз.", "Занадто важка вага."]];
+E["Rear Delt Raise"]=["Махи на задню дельту в нахилі", "Плечі", ["Задня дельта"], "x", ["Лоб на лаві, корпус нахилений.", "Розводь гантелі в сторони, ведучи ліктями.", "Повільно опускай."], ["Зводиш лопатки замість роботи дельт.", "Важка вага і ривки."]];
+E["DB Shrug"]=["Шраги з гантелями", "Плечі", ["Трапеція"], "x", ["Гантелі в руках, руки прямі.", "Піднімай плечі прямо вгору до вух.", "Пауза вгорі, повільно опускай."], ["Крутиш плечима.", "Згинаєш руки."]];
+E["Close-Grip Seated Row"]=["Тяга горизонтального блоку вузьким хватом", "Спина", ["Середина спини", "Найширші"], "x", ["Сидячи, ноги на упорах, спина рівна.", "Тягни ручку до живота, зводячи лопатки.", "Вперед — дай лопаткам розтягнутися."], ["Розгойдуєш корпус.", "Тягнеш руками, а не спиною."]];
+E["One-Arm DB Row"]=["Тяга гантелі однією рукою", "Спина", ["Найширші", "Середина спини"], "x", ["Рука й коліно на лаві, спина рівна.", "Тягни гантель до таза, лікоть уздовж тіла.", "Внизу — повне розтягнення."], ["Скручуєш корпус.", "Тягнеш до грудей замість таза."]];
+E["Close-Grip Pulldown"]=["Тяга верхнього блоку вузьким хватом", "Спина", ["Найширші", "Біцепс"], "x", ["Вузький хват, стегна під валиками.", "Тягни до верху грудей, лікті вниз.", "Вгорі повністю випрями руки."], ["Сильно відхиляєшся назад.", "Неповне розтягнення вгорі."]];
+E["JM Press"]=["JM-жим", "Руки", ["Трицепс"], "x", ["Лежачи, вузький хват, гриф над грудьми.", "Опускай гриф до верху грудей або підборіддя, згинаючи лікті вперед.", "Вижимай назад угору трицепсом."], ["Лікті розходяться в сторони.", "Занадто велика вага одразу."]];
+E["Seated Overhead Extension"]=["Розгинання з-за голови сидячи", "Руки", ["Трицепс (довга голова)"], "x", ["Сидячи, гантель над головою двома руками.", "Опускай за голову до повного розтягнення.", "Розгинай угору, лікті нерухомі."], ["Лікті розходяться.", "Неповне розтягнення."]];
+E["Single-Arm Cable Extension"]=["Розгинання однією рукою на блоці", "Руки", ["Трицепс"], "x", ["Стань боком або обличчям до блоку, ручка в одній руці.", "Лікоть біля тіла, розгинай руку до кінця.", "Повільно повертай."], ["Лікоть ходить.", "Ривки корпусом."]];
+E["Rope Pushdown"]=["Розгинання з канатом на блоці", "Руки", ["Трицепс"], "x", ["Лікті біля боків.", "Розгинай вниз, розводячи кінці канату внизу.", "Повільно повертай."], ["Лікті йдуть уперед.", "Тиснеш вагою тіла."]];
+E["Triceps Dips"]=["Віджимання на брусах (трицепс)", "Руки", ["Трицепс", "Груди"], "x", ["Корпус вертикально, лікті назад.", "Опускайся до кута 90° у ліктях.", "Вижимай угору до випрямлення рук."], ["Лікті розходяться.", "Занадто глибоко."]];
+E["Standing Cable Curl"]=["Згинання рук на нижньому блоці", "Руки", ["Біцепс"], "x", ["Стоячи, гриф на нижньому блоці.", "Згинай руки, лікті біля боків.", "Повільно опускай до випрямлення."], ["Розгойдування.", "Лікті йдуть уперед."]];
+E["Rope Hammer Curl"]=["Молоткові згинання з канатом", "Руки", ["Брахіаліс", "Біцепс", "Передпліччя"], "x", ["Канат на нижньому блоці, нейтральний хват.", "Згинай руки до плечей.", "Повільно опускай."], ["Розгойдування.", "Неповна амплітуда."]];
+E["EZ-Bar Curl"]=["Згинання з EZ-грифом", "Руки", ["Біцепс"], "x", ["Хват на ширині плечей.", "Згинай руки, лікті біля боків.", "Повільно опускай до кінця."], ["Закидаєш вагу корпусом.", "Не опускаєш до кінця."]];
+E["Leg Press"]=["Жим ногами", "Ноги", ["Квадрицепс", "Сідниці"], "x", ["Спина й таз притиснуті, стопи на ширині плечей.", "Опускай глибоко, коліна за носками.", "Вижимай, не випрямляючи коліна до замку."], ["Таз відривається внизу.", "Коліна всередину."]];
+E["Stiff-Leg Deadlift"]=["Станова тяга на прямих ногах", "Ноги", ["Задня поверхня стегна", "Сідниці", "Поперек"], "x", ["Ноги майже прямі, гриф біля ніг.", "Нахиляйся з рівною спиною до розтягнення задньої поверхні.", "Повертайся, штовхаючи таз уперед."], ["Кругла спина.", "Занадто глибоко без розтягнення."]];
+E["Lying Leg Curl"]=["Згинання ніг лежачи", "Ноги", ["Задня поверхня стегна"], "x", ["Лежачи, валик над п’ятами.", "Згинай ноги до кінця.", "Повільно розгинай."], ["Таз піднімається.", "Ривки."]];
+E["Nordic Curl"]=["Скандинавські згинання", "Ноги", ["Задня поверхня стегна"], "x", ["На колінах, п’яти зафіксовані.", "Повільно опускайся вперед, тримаючи тіло рівним.", "Відштовхнись руками внизу і повертайся."], ["Згинаєшся в тазі.", "Падаєш без контролю."]];
+E["Seated Calf Raise"]=["Підйом на носки сидячи", "Ноги", ["Литки (камбалоподібний)"], "x", ["Сидячи, валик на колінах, носки на платформі.", "Опускай п’яти до розтягнення, пауза.", "Піднімайся якомога вище."], ["Пружиниш.", "Коротка амплітуда."]];
+E["Barbell Squat"]=["Присід зі штангою", "Ноги", ["Квадрицепс", "Сідниці"], "x", ["Гриф на трапеції, стопи на ширині плечей.", "Присідай глибоко, спина рівна, коліна за носками.", "Вставай вибухово."], ["Коліна всередину.", "Кругла спина внизу."]];
+E["Bulgarian Split Squat"]=["Болгарські присідання", "Ноги", ["Квадрицепс", "Сідниці"], "x", ["Задня нога на лаві, гантелі в руках.", "Опускайся вниз, переднє коліно над стопою.", "Вставай через передню ногу."], ["Коротка стійка.", "Корпус падає вперед."]];
+E["Hip Thrust"]=["Сідничний міст зі штангою", "Ноги", ["Сідниці"], "x", ["Лопатки на лаві, гриф на тазі.", "Піднімай таз до прямої лінії тіла.", "Стисни сідниці вгорі, повільно опускай."], ["Прогин у попереку.", "Неповне розгинання."]];
+E["Ab Crunch Machine"]=["Скручування в тренажері", "Прес", ["Прес"], "x", ["Сидячи, ручки біля грудей.", "Скручуйся вперед, зводячи ребра до таза.", "Повільно повертайся."], ["Тягнеш руками.", "Кидаєш вагу назад."]];
+E["Crunch"]=["Скручування на підлозі", "Прес", ["Прес"], "x", ["Лежачи, коліна зігнуті.", "Піднімай плечі, скручуючи корпус.", "Повільно опускайся."], ["Тягнеш шию руками.", "Ривки."]];
+MU["Pec Deck"]=[["chest"], ["fdelt"]];
+MU["Flat DB Press"]=[["chest"], ["tri", "fdelt"]];
+MU["Chest Dips"]=[["chest"], ["tri", "fdelt"]];
+MU["Cable Crossover"]=[["chest"], ["fdelt"]];
+MU["Machine Shoulder Press"]=[["fdelt", "sdelt"], ["tri"]];
+MU["Seated Cable Lateral Raise"]=[["sdelt"], ["traps"]];
+MU["Face Pull"]=[["rdelt"], ["mback", "traps"]];
+MU["Rear Delt Raise"]=[["rdelt"], ["mback"]];
+MU["DB Shrug"]=[["traps"], []];
+MU["Close-Grip Seated Row"]=[["mback", "lats"], ["rdelt", "bi"]];
+MU["One-Arm DB Row"]=[["lats"], ["mback", "bi"]];
+MU["Close-Grip Pulldown"]=[["lats"], ["bi", "mback"]];
+MU["JM Press"]=[["tri"], ["chest"]];
+MU["Seated Overhead Extension"]=[["tri"], []];
+MU["Single-Arm Cable Extension"]=[["tri"], []];
+MU["Rope Pushdown"]=[["tri"], []];
+MU["Triceps Dips"]=[["tri"], ["chest"]];
+MU["Standing Cable Curl"]=[["bi"], ["fore"]];
+MU["Rope Hammer Curl"]=[["bi", "fore"], []];
+MU["EZ-Bar Curl"]=[["bi"], ["fore"]];
+MU["Leg Press"]=[["quad", "glute"], ["ham"]];
+MU["Stiff-Leg Deadlift"]=[["ham", "glute"], ["lback"]];
+MU["Lying Leg Curl"]=[["ham"], ["calf"]];
+MU["Nordic Curl"]=[["ham"], ["glute"]];
+MU["Seated Calf Raise"]=[["calf"], []];
+MU["Barbell Squat"]=[["quad", "glute"], ["ham", "lback"]];
+MU["Bulgarian Split Squat"]=[["quad", "glute"], ["ham"]];
+MU["Hip Thrust"]=[["glute"], ["ham"]];
+MU["Ab Crunch Machine"]=[["abs"], ["obl"]];
+MU["Crunch"]=[["abs"], []];
+IMG["Pec Deck"]="butterfly";
+IMG["Flat DB Press"]="dumbbell-bench-press";
+IMG["Chest Dips"]="dips---chest-version";
+IMG["Cable Crossover"]="cable-crossover";
+IMG["Machine Shoulder Press"]="leverage-shoulder-press";
+IMG["Seated Cable Lateral Raise"]="cable-seated-lateral-raise";
+IMG["Face Pull"]="face-pull";
+IMG["Rear Delt Raise"]="bent-over-dumbbell-rear-delt-raise-with-head-on-bench";
+IMG["DB Shrug"]="dumbbell-shrug";
+IMG["Close-Grip Seated Row"]="seated-cable-rows";
+IMG["One-Arm DB Row"]="one-arm-dumbbell-row";
+IMG["Close-Grip Pulldown"]="close-grip-front-lat-pulldown";
+IMG["JM Press"]="jm-press";
+IMG["Seated Overhead Extension"]="seated-triceps-press";
+IMG["Single-Arm Cable Extension"]="cable-one-arm-tricep-extension";
+IMG["Rope Pushdown"]="triceps-pushdown---rope-attachment";
+IMG["Triceps Dips"]="dips---triceps-version";
+IMG["Standing Cable Curl"]="standing-biceps-cable-curl";
+IMG["Rope Hammer Curl"]="cable-hammer-curls---rope-attachment";
+IMG["EZ-Bar Curl"]="ez-bar-curl";
+IMG["Leg Press"]="leg-press";
+IMG["Stiff-Leg Deadlift"]="stiff-legged-barbell-deadlift";
+IMG["Lying Leg Curl"]="lying-leg-curls";
+IMG["Nordic Curl"]="natural-glute-ham-raise";
+IMG["Seated Calf Raise"]="seated-calf-raise";
+IMG["Barbell Squat"]="barbell-squat";
+IMG["Bulgarian Split Squat"]="split-squat-with-dumbbells";
+IMG["Hip Thrust"]="barbell-hip-thrust";
+IMG["Ab Crunch Machine"]="ab-crunch-machine";
+IMG["Crunch"]="crunches";
+const JPICK=new Set(["Pec Deck", "Chest Dips", "Machine Shoulder Press", "Seated Cable Lateral Raise", "Close-Grip Seated Row", "JM Press", "Seated Overhead Extension", "Single-Arm Cable Extension", "Standing Cable Curl", "Rope Hammer Curl", "Leg Press", "Stiff-Leg Deadlift", "Nordic Curl", "Preacher Curl", "Seated DB Curl", "Incline Smith Press", "Low-to-High Cable Fly", "Leg Extension", "Seated Leg Curl", "Lat Pulldown", "Triceps Pushdown", "Overhead Cable Extension", "Machine Chest Press", "Romanian Deadlift", "Standing Calf Raise", "Cable Lateral Raise", "Cable Crunch"]);
+const thumb=(n)=>IMG[n]?`<img class="th" src="img/${IMG[n]}-t.jpg" alt="" loading="lazy">`:'';
+
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=s=>parse(s).toLocaleDateString('uk-UA',{day:'numeric',month:'long'});
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const mmss=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+pad(m)+':'+pad(x):m+':'+pad(x)};
+const weekStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2300)}
+
+/* ================= STORAGE ================= */
+let sessions=[],mode='local',db=null,col=null;
+function setSessions(arr){sessions=arr.filter(s=>s&&s.date&&s.day).sort((a,b)=>b.date.localeCompare(a.date)||(b.ts||0)-(a.ts||0));refresh()}
+function loadLocal(){setSessions(ls.get('gymlog-sessions')||[])}
+async function save(s){if(mode==='db'){await db.doc(col+'/'+s.id).set(s)}else{const a=(ls.get('gymlog-sessions')||[]).filter(x=>x.id!==s.id);a.push(s);ls.set('gymlog-sessions',a);loadLocal()}}
+async function remove(id){if(mode==='db'){await db.doc(col+'/'+id).delete()}else{ls.set('gymlog-sessions',(ls.get('gymlog-sessions')||[]).filter(x=>x.id!==id));loadLocal()}}
+function note(){$('storeNote').textContent=mode==='db'?'Записи зберігаються у твоєму акаунті Claude і видно з будь-якого пристрою.':'Записи зберігаються на цьому телефоні.'}
+async function init(){
+ loadLocal();note();
+ try{
+  const c=window.claude;if(!c||!c.use)return;
+  const [d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)return;
+  const id=await u.id();if(!id)return;db=d;col='data/users/'+id;
+  let ok=false;const t=setTimeout(()=>{if(!ok){mode='local';note()}},10000);
+  db.collection(col).onSnapshot(snap=>{ok=true;clearTimeout(t);mode='db';note();setSessions(snap.docs.map(x=>x.data()))},()=>{ok=true;clearTimeout(t);mode='local';note()});
+ }catch(e){}
+}
+
+/* ================= QUERIES ================= */
+const typeOf=k=>DAYS[k]||DAYS.mon;
+function lastFor(n,skip){for(const s of sessions){if(s.id===skip)continue;const e=(s.ex||[]).find(x=>x.n===n);if(e&&e.sets&&e.sets.length)return e.sets}return null}
+function bestOf(sets){let b=null;(sets||[]).forEach(x=>{const w=num(x.w),r=parseInt(x.r,10)||0;if(!b||w>b.w||(w===b.w&&r>b.r))b={w,r}});return b}
+function recordFor(n,skip){let b=0;sessions.forEach(s=>{if(s.id===skip)return;const e=(s.ex||[]).find(x=>x.n===n);if(e)e.sets.forEach(x=>{b=Math.max(b,num(x.w))})});return b}
+function streakWeeks(){const ds=new Set(sessions.map(s=>ymd(weekStart(parse(s.date)))));let w=weekStart(new Date()),n=0;if(!ds.has(ymd(w)))w.setDate(w.getDate()-7);while(ds.has(ymd(w))){n++;w.setDate(w.getDate()-7)}return n}
+
+/* ================= VIEWS ================= */
+let view='today';
+function show(v){view=v;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v||(v==='work'&&b.dataset.v==='today')));['today','work','cal','lib','str','prog'].forEach(k=>$('v-'+k).hidden=k!==v);$('ttl').innerHTML=(v==='today'||v==='work')?'Тренування <span class="pbadge">'+esc(PROGS[PROG].n)+'</span>':{cal:'Календар',lib:'Вправи',str:'Розтяжка',prog:'Прогрес'}[v];if(v==='str')strHome();if(v==='cal')heatScroll();window.scrollTo(0,0);if(v==='prog')drawChart()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;show(v==='today'&&active?'work':v)});
+function refresh(){renderTop();renderToday();renderCal();renderLib();renderProg();if(active&&!$('exs').children.length)renderWork()}
+function renderTop(){const n=streakWeeks();$('streak').lastElementChild.textContent=n+' '+(n===1?'тиждень':n>=2&&n<=4?'тижні':'тижнів')+' поспіль';const h=new Date().getHours();$('hello').innerHTML='<span></span>';$('hello').lastChild.innerHTML='<b style="color:var(--ink);letter-spacing:.08em">ONE MORE</b>'}
+
+/* ---------- today ---------- */
+let pick=({1:'mon',2:'tue',4:'thu',5:'fri'})[new Date().getDay()]||null;
+function nextDay(){if(pick)return pick;const order=[1,2,4,5],map={1:'mon',2:'tue',4:'thu',5:'fri'};const d=new Date().getDay();for(let i=1;i<8;i++){const x=(d+i)%7;if(order.includes(x))return map[x]}return 'mon'}
+function renderToday(){
+ $('progSw').innerHTML=Object.entries(PROGS).map(([k,p])=>`<button data-p="${k}" aria-pressed="${k===PROG}">${esc(p.n)}<small>${esc(p.sub)}</small></button>`).join('');
+ const ws=weekStart(new Date());const done={};sessions.forEach(s=>{done[s.date]=done[s.date]||s.day});const t=ymd(new Date());
+ $('week').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((n,i)=>{const d=new Date(ws);d.setDate(ws.getDate()+i);const k=ymd(d);return `<div class="wd${k===t?' today':''}">${n}<b>${d.getDate()}</b><i style="background:${done[k]?typeOf(done[k]).c:'transparent'}"></i></div>`}).join('');
+ const cur=nextDay();
+ $('dayChips').innerHTML=`<button data-step="-1" aria-label="Попередній день">‹</button><div class="mid"><b>${DAYS[cur].d} · ${esc(DAYS[cur].t)}</b><div class="dots">${DK.map(k=>`<i class="${k===cur?'on':''}"></i>`).join('')}</div></div><button data-step="1" aria-label="Наступний день">›</button>`;
+ const D=DAYS[cur];const isToday=({1:'mon',2:'tue',4:'thu',5:'fri'})[new Date().getDay()]===cur;
+ const hero=$('hero');hero.style.setProperty('--dc',D.c);
+ const wsN=(()=>{const ws=weekStart(new Date());return new Set(sessions.filter(s=>parse(s.date)>=ws).map(s=>s.date)).size})();const C=2*Math.PI*26;
+ hero.style.backgroundImage=`url(img/${IMG[D.ex[0][0]]}-1.jpg)`;
+ hero.innerHTML=`<span class="tag">${isToday?'Сьогодні':'Далі · '+D.d}</span><div class="ring" aria-label="${wsN} з 4 тренувань цього тижня"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.2)" stroke-width="5"/><circle cx="31" cy="31" r="26" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-opacity="${wsN?1:0}" stroke-dasharray="${(Math.min(wsN,4)/4*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${wsN}/4</b><small>тиждень</small></div><h2>${esc(D.t)}</h2><div class="m">${esc(D.full)} · ${D.ex.length} вправ · ~55–60 хв</div><button class="wub" data-wu="${cur}">🔥 Розминка · ~${wuMin(wuOf(cur))} хв</button><button id="start">Почати тренування</button>`;
+ $('plan').innerHTML=D.ex.map(([n,tg])=>`<button data-n="${esc(n)}">${thumb(n)}<span><b>${esc(n)}</b><small>${esc(E[n][0])}</small></span><span class="tg">${esc(tg)}</span></button>`).join('');
+}
+$('progSw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.p===PROG)return;if(active){toast('Спершу заверши поточне тренування');return}PROG=b.dataset.p;try{localStorage.setItem('gymlog-prog',PROG)}catch(_){}DAYS=PROGS[PROG].d;PLANX=[...new Set(DK.flatMap(k=>DAYS[k].ex.map(x=>x[0])))];refresh();show('today')});
+$('dayChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=DK.indexOf(nextDay());pick=DK[(i+(+b.dataset.step)+DK.length)%DK.length];renderToday()});
+{let x0=null;$('hero').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('hero').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){const i=DK.indexOf(nextDay());pick=DK[(i+(dx<0?1:-1)+DK.length)%DK.length];renderToday()}})}
+$('hero').addEventListener('click',e=>{if(e.target.id==='start')startWorkout(nextDay())});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openEx(b.dataset.n)});
+
+/* ---------- active workout ---------- */
+let active=ls.get('gymlog-active');let clockT=null;
+function persist(){if(active)ls.set('gymlog-active',active);else ls.del('gymlog-active')}
+function startWorkout(k,from){
+ if(active&&!from){show('work');toast('У тебе вже йде тренування');return}
+ const D=DAYS[k];
+ active=from||{day:k,date:ymd(new Date()),start:Date.now(),editId:null,ex:D.ex.map(([n,tg])=>{const last=lastFor(n);const cnt=Math.max(parseInt(tg,10)||2,last?last.length:0);return{n,tg,sets:Array.from({length:cnt},()=>({w:'',r:'',d:false}))}})};
+ persist();renderWork();show('work');awake(true);
+}
+const UN=n=>n==='Box Jump'?['см','висота']:n==='Broad Jump'?['см','довжина']:['кг','кг'];
+function setRow(ex,i,s,prev){const u=UN(ex.n);return `<div class="st${s.d?' done':''}" data-i="${i}"><span class="n">${i+1}</span><span class="prev">${prev?esc((prev.w?prev.w+(u[0]==='см'?' см':'')+' × ':'')+(prev.r||'')):'—'}</span><input inputmode="decimal" class="w" value="${esc(s.w)}" placeholder="${esc(prev&&prev.w||u[1])}" aria-label="${u[0]==='см'?'Висота або довжина, см':'Вага, кг'}"><input inputmode="numeric" class="r" value="${esc(s.r)}" placeholder="${esc(prev&&prev.r||'повт')}" aria-label="Повтори"><button class="ck" aria-label="Підхід виконано" aria-pressed="${!!s.d}"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`}
+function renderWork(){
+ if(!active)return;const D=typeOf(active.day);
+ $('wkT').textContent=D.t;$('wkDate').value=active.date;$('finish').textContent=active.editId?'Зберегти':'Завершити';
+ $('exs').innerHTML=active.ex.map((x,xi)=>{const last=lastFor(x.n,active.editId);const e=E[x.n]||['','', [],'curl'];return `<div class="ex" data-x="${xi}"><button class="exh">${IMG[x.n]?`<img class="ban" src="img/${IMG[x.n]}-1.jpg" alt="">`:''}<span><b>${esc(x.n)}</b><small>${esc(e[0])}</small></span><span class="info" aria-hidden="true">i</span></button><div class="tgt">Ціль: ${esc(x.tg||'')} · ${cue(x.n,x.tg||'')} · відпочинок ${mmss(restFor(x.n,x.tg))}</div><div class="fx">${FX[x.n]?`<p>🎯 ${esc(FX[x.n])}</p>`:''}<p>📈 ${esc(pgOf(x.n))}</p></div><div class="sh"><span>#</span><span>Минулого</span><span>${UN(x.n)[0]}</span><span>Повт</span><span>✓</span></div><div class="sets">${x.sets.map((s,i)=>setRow(x,i,s,last&&last[i])).join('')}</div><div class="exa"><button class="add">+ Підхід</button><button class="rm">− Підхід</button></div></div>`}).join('');
+ tick();clearInterval(clockT);clockT=setInterval(tick,1000);
+}
+function tick(){if(active&&!active.editId)$('clock').textContent=mmss((Date.now()-active.start)/1000);else $('clock').textContent=active?'редагування':''}
+$('exs').addEventListener('input',e=>{const row=e.target.closest('.st'),c=e.target.closest('.ex');if(!row||!c)return;const s=active.ex[c.dataset.x].sets[row.dataset.i];if(e.target.classList.contains('w'))s.w=e.target.value;else s.r=e.target.value;persist()});
+$('exs').addEventListener('click',e=>{
+ const c=e.target.closest('.ex');if(!c)return;const x=active.ex[c.dataset.x];
+ if(e.target.closest('.exh')){openEx(x.n);return}
+ if(e.target.closest('.add')){const last=lastFor(x.n,active.editId);x.sets.push({w:'',r:'',d:false});const i=x.sets.length-1;c.querySelector('.sets').insertAdjacentHTML('beforeend',setRow(x,i,x.sets[i],last&&last[i]));persist();return}
+ if(e.target.closest('.rm')){if(x.sets.length>1){x.sets.pop();c.querySelector('.sets').lastElementChild.remove();persist()}return}
+ const ck=e.target.closest('.ck');
+ if(ck){const row=ck.closest('.st');const s=x.sets[row.dataset.i];
+  if(!s.d){const last=lastFor(x.n,active.editId);const p=last&&last[row.dataset.i];if(!s.w&&p&&p.w){s.w=p.w;row.querySelector('.w').value=p.w}if(!s.r&&p&&p.r){s.r=p.r;row.querySelector('.r').value=p.r}}
+  s.d=!s.d;row.classList.toggle('done',s.d);ck.setAttribute('aria-pressed',s.d);persist();
+  if(s.d){try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(!active.editId)startRest(restFor(x.n,x.tg))}}
+});
+$('wkDate').addEventListener('change',e=>{active.date=e.target.value||ymd(new Date());persist()});
+let cancelArm=0;
+$('cancelWk').addEventListener('click',()=>{if(Date.now()-cancelArm<3000){active=null;persist();stopRest();awake(false);clearInterval(clockT);$('exs').innerHTML='';$('cancelWk').textContent='Скасувати тренування';show('today');toast('Тренування скасовано')}else{cancelArm=Date.now();$('cancelWk').textContent='Натисни ще раз, щоб скасувати';setTimeout(()=>$('cancelWk').textContent='Скасувати тренування',3000)}});
+$('finish').addEventListener('click',async()=>{
+ const ex=active.ex.map(x=>({n:x.n,sets:x.sets.filter(s=>(s.w!==''||s.r!=='')).map(s=>({w:String(s.w).trim().replace(',','.'),r:String(s.r).trim()}))})).filter(x=>x.sets.length);
+ if(!ex.length){toast('Впиши хоча б один підхід');return}
+ const prs=[];ex.forEach(x=>{const old=recordFor(x.n,active.editId);const b=bestOf(x.sets);if(b&&b.w>0&&b.w>old&&old>0)prs.push([x.n,b.w,old])});
+ const dur=active.editId?(active.dur||0):Math.round((Date.now()-active.start)/1000);
+ const s={id:active.editId||('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),date:active.date,day:active.day,ex,ts:Date.now(),dur};
+ $('finish').disabled=true;
+ try{await save(s);const vol=ex.reduce((a,x)=>a+x.sets.reduce((b,y)=>b+num(y.w)*(parseInt(y.r,10)||0),0),0);const nsets=ex.reduce((a,x)=>a+x.sets.length,0);const wasEdit=!!active.editId;
+  active=null;persist();stopRest();awake(false);clearInterval(clockT);$('exs').innerHTML='';show('today');
+  if(!wasEdit)summary(s,vol,nsets,prs);else toast('Зміни збережено')}
+ catch(err){toast('Не вдалося зберегти. Спробуй ще раз')}
+ $('finish').disabled=false;
+});
+
+
+const ISO=/Lateral|Curl|Pushdown|Extension|Fly|Pec Deck|Shrug|Calf|Skull|Face Pull|Raise(?!.*Leg)/;
+function restFor(n,tg){const g=E[n]&&E[n][1];
+ if(g==='Атлетизм'||/Jump|Slam|Chest Pass|Throw|Plyo/.test(n))return 150;
+ if(g==='Прес'||/Plank|Pallof|Crunch|Leg Raise/.test(n))return 60;
+ if(ISO.test(n))return 90;
+ const m=(tg||'').match(/×\s*\d+[–-](\d+)/)||(tg||'').match(/×\s*(\d+)/);const top=m?+m[1]:10;
+ return top<=6?180:150}
+function openRules(){openSheet(`<div class="rl"><h2>Правила</h2><div class="muted">Як працювати з вагою і скільки відпочивати</div>
+<h3>1. Яку вагу брати</h3><ul>
+<li>Бери вагу, з якою робиш свій діапазон повторів і ще <b>1–2 повтори лишаються в запасі</b>.</li>
+<li>Останній підхід на ізоляції (махи, біцепс, трицепс) можна робити до відмови, але з чистою технікою.</li>
+<li>Перед першою важкою вправою дня 2 розминочні підходи: ~50% і ~75% робочої ваги. Їх не відмічай.</li>
+<li>Вибухові вправи (стрибки, кидки) ніколи не до відмови: роби швидко і зупиняйся, коли швидкість падає.</li></ul>
+<h3>2. Коли додавати вагу</h3><ul>
+<li>Ціль <b>3×6–10</b>: поки не зробиш 10 у всіх підходах, вага та сама і додаєш повтори.</li>
+<li>Зробив верх діапазону в усіх підходах → наступного разу <b>додай вагу</b>. Повторів стане менше (6–7), і знову набираєш до 10.</li></ul>
+<div class="ex1">Приклад: жим 60 кг — 10, 10, 10 ✓ → наступного разу 62,5 кг — 7, 7, 6 → далі 8, 8, 7 → … → 10, 10, 10 ✓ → 65 кг</div><ul>
+<li>Крок: штанга/Сміт <b>+2,5 кг</b>, ноги <b>+5 кг</b>, гантелі — наступна пара, тренажер — +1 плитка.</li>
+<li>Не виходить навіть нижня межа діапазону — вага завелика, зменш на 5–10%.</li>
+<li>Стоїш на місці 2–3 тренування — перевір сон і їжу, а якщо не допомогло, зроби легкий тиждень.</li></ul>
+<h3>3. Відпочинок між підходами</h3><div class="rt">
+<div>Стрибки, кидки, вибухові</div><div class="t">2:30</div>
+<div>Важкі базові на 3–6 повторів</div><div class="t">3:00</div>
+<div>Базові: жими, тяги, присід, підтягування</div><div class="t">2:30</div>
+<div>Ізоляція: махи, біцепс, трицепс, ікри</div><div class="t">1:30</div>
+<div>Прес, планка</div><div class="t">1:00</div></div><ul>
+<li>Скільки відпочивати, написано біля кожної вправи. Можна глянути на годинник, але головне — віддихатись.</li>
+<li>Починай наступний підхід, коли <b>віддихався</b> і точно зробиш його повністю. Краще відпочити довше, ніж втратити повтори.</li>
+<li>Не скорочуй відпочинок, щоб «швидше закінчити»: для сили й форми важливі вага і повтори, а не втома.</li></ul>
+<h3>4. Кожен повтор</h3><ul>
+<li>Опускай вагу <b>2–3 секунди</b> під контролем, піднімай впевнено.</li>
+<li>Повна амплітуда, без ривків і розгойдування.</li>
+<li>Техніка зламалась — підхід закінчено, навіть якщо до цілі не дотягнув.</li></ul>
+<h3>5. Тиждень і футбол</h3><ul>
+<li><b>Записуй кожен підхід</b>, інакше не знатимеш, коли додавати вагу.</li>
+<li>Перед грою не роби ноги до відмови.</li>
+<li>Кожні 6–8 тижнів або коли все стоїть на місці — <b>легкий тиждень</b>: половина підходів, та сама вага.</li>
+<li>Сон 7–9 годин і достатньо білка щодня — без цього прогресу не буде.</li></ul></div>`)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-rules]'))openRules();if(e.target.closest('#wuW')&&active)wuOpen(active.day);const w=e.target.closest('[data-wu]');if(w)wuOpen(w.dataset.wu);const wp=e.target.closest('[data-wplay]');if(wp)wplay(wp.dataset.wplay);const wx=e.target.closest('[data-wx]');if(wx&&e.target.closest('[data-wck]'))return;if(wx){const k=wx.dataset.wx,e2=GX(k);openSheet(`<div class="demo"><img src="img/${k}-0.jpg" alt=""><img class="b" src="img/${k}-1.jpg" alt=""><span class="ph">Початок ↔ кінець</span></div><h2>${esc(e2[0])}</h2><div class="muted">${esc(e2[1])}</div><div class="tags">${e2[2].map(m=>`<span>${esc(m)}</span>`).join('')}${e2[5]?`<span>${esc(e2[5])}</span>`:''}</div><h3>Як робити</h3><ol class="steps">${e2[4].map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ol><button class="go" data-wback="1">‹ Назад до розминки</button>`);$('sheetBody').dataset.wd=lastWu}if(e.target.closest('[data-wback]'))wuOpen(lastWu);const ck=e.target.closest('[data-wck]');if(ck){const id=lastWu+ck.dataset.wck;wuDone.has(id)?wuDone.delete(id):wuDone.add(id);const row=ck.closest('.wrw');row.classList.toggle('dn');ck.setAttribute('aria-pressed',wuDone.has(id))}const go=e.target.closest('[data-wgo]');if(go){closeSheet();if(active)show('work');else startWorkout(go.dataset.wgo)}});
+
+const mmssS=n=>n>=60?mmss(n):String(n);
+let actx=null;function audioUnlock(){if(wantAwake&&!wl&&(!nsv||nsv.paused))awake(true);try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(_){}}
+document.addEventListener('touchstart',audioUnlock,{passive:true});document.addEventListener('click',audioUnlock);
+function beep(n=1,short){try{navigator.vibrate&&navigator.vibrate(n>1?[150,80,150]:60)}catch(_){}if(!actx)return;try{for(let k=0;k<n;k++){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+k*0.22;o.frequency.value=short?660:880;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.35,t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+(short?0.12:0.18));o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+0.2)}}catch(_){}}
+let wl=null,nsv=null,wantAwake=false;
+async function awake(on){return;wantAwake=on;
+ if(on){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(_){wl=null}
+  if(!wl){try{if(!nsv){nsv=document.createElement('video');nsv.setAttribute('playsinline','');nsv.setAttribute('muted','');nsv.muted=true;nsv.loop=true;nsv.src='nosleep.mp4';nsv.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:0;top:0';document.body.appendChild(nsv)}nsv.play().catch(()=>{})}catch(_){}}}
+ else{try{wl&&wl.release()}catch(_){}wl=null;try{nsv&&nsv.pause()}catch(_){}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(wantAwake)awake(true);if(typeof pl!=='undefined'&&pl)plTick();if(rest.end)restTick()}});
+/* ---------- rest timer ---------- */
+let rest={end:0,total:120,t:null};
+function startRest(sec){return;rest.total=sec;rest.end=Date.now()+sec*1000;rest.lb=0;try{localStorage.setItem('gymlog-rest',JSON.stringify({end:rest.end,total:sec}))}catch(_){}$('rest').classList.add('on');clearInterval(rest.t);rest.t=setInterval(restTick,250);restTick()}
+function stopRest(){clearInterval(rest.t);rest.end=0;try{localStorage.removeItem('gymlog-rest')}catch(_){}$('rest').classList.remove('on')}
+function restTick(){const left=(rest.end-Date.now())/1000;$('restT').textContent=mmss(Math.ceil(left));$('restB').style.width=Math.max(0,left/rest.total*100)+'%';const cl=Math.ceil(left);if(cl<=3&&cl>0&&cl!==rest.lb){rest.lb=cl;beep(1,true)}if(left<=0){const late=left<-5;stopRest();beep(3);toast(late?'Відпочинок закінчився — час підходу':'Відпочинок закінчено — наступний підхід')}}
+$('rM').addEventListener('click',()=>{rest.end-=15000;try{localStorage.setItem('gymlog-rest',JSON.stringify({end:rest.end,total:rest.total}))}catch(_){}restTick()});
+$('rP').addEventListener('click',()=>{rest.end+=15000;rest.total+=15;try{localStorage.setItem('gymlog-rest',JSON.stringify({end:rest.end,total:rest.total}))}catch(_){}restTick()});
+$('rS').addEventListener('click',stopRest);
+
+/* ---------- sheet ---------- */
+let animRaf=null;
+function openSheet(html){$('sheetBody').innerHTML=html;$('scrim').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0}
+function closeSheet(){if(typeof pl!=='undefined'&&pl){clearInterval(pl.t);pl=null;awake(!!active)}$('scrim').classList.remove('on');$('sheet').classList.remove('on');cancelAnimationFrame(animRaf)}
+$('scrim').addEventListener('click',closeSheet);$('closeS').addEventListener('click',closeSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function openEx(n){
+ const e=E[n];if(!e)return;
+ const hist=[];sessions.forEach(s=>{const x=(s.ex||[]).find(y=>y.n===n);if(x&&hist.length<5)hist.push([s.date,x.sets])});
+ const rec=recordFor(n);
+ openSheet(`<div class="demo">${IMG[n]?`<img src="img/${IMG[n]}-0.jpg" alt="Початок руху: ${esc(e[0])}"><img class="b" src="img/${IMG[n]}-1.jpg" alt="Кінець руху: ${esc(e[0])}"><span class="ph">Початок ↔ кінець руху</span>`:""}</div><h2>${esc(n)}</h2><div class="muted">${esc(e[0])}</div><div class="tags">${e[2].map(m=>`<span>${esc(m)}</span>`).join('')}${rec?`<span>Рекорд: ${esc(rec)} кг</span>`:''}</div><h3>Які м’язи працюють</h3>${muscleMap(n)}<div class="fx big">${FX[n]?`<p>🎯 <b>Головне:</b> ${esc(FX[n])}</p>`:''}<p>📈 <b>Як прогресувати:</b> ${esc(pgOf(n))}</p></div><h3>Техніка</h3><ol class="steps">${e[4].map(s=>`<li><span>${esc(s)}</span></li>`).join('')}</ol><h3>Типові помилки</h3><ul class="bad">${e[5].map(s=>`<li>${esc(s)}</li>`).join('')}</ul>${hist.length?`<h3>Твоя історія</h3><div class="hist">${hist.map(([d,st])=>`<div class="l"><span>${esc(fmt(d))}</span><span class="muted">${st.map(x=>esc((x.w?x.w+'×':'')+(x.r||''))).join(', ')}</span></div>`).join('')}</div>`:''}<div class="vids"><a class="yt" href="https://www.tiktok.com/search?q=${encodeURIComponent(n+' техніка')}" target="_blank" rel="noopener">▶ TikTok</a><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(n+' technique')}" target="_blank" rel="noopener">▶ YouTube</a></div>`);
+
+}
+function summary(s,vol,nsets,prs){
+ const D=typeOf(s.day);
+ openSheet(`<div class="sum"><div class="muted">${esc(fmt(s.date))}</div><h2>Тренування завершено</h2><div class="muted">${esc(D.t)}</div><div class="big"><div><b>${mmss(s.dur)}</b><span>час</span></div><div><b>${nsets}</b><span>підходів</span></div><div><b>${Math.round(vol).toLocaleString('uk-UA')}</b><span>кг об’єм</span></div></div>${prs.length?prs.map(p=>`<div class="pr">🏆 Новий рекорд — <b>${esc(p[0])}</b>: ${esc(p[1])} кг (було ${esc(p[2])})</div>`).join(''):'<div class="muted">Наступного разу спробуй додати вагу там, де зробив верх діапазону.</div>'}<button id="sumOk">Готово</button></div>`);
+ $('sumOk').addEventListener('click',closeSheet);
+}
+
+/* ---------- calendar ---------- */
+let cm=new Date();cm.setDate(1);let selDay=ymd(new Date());
+let hyY=new Date().getFullYear();
+function heatScroll(){const wr=$('hwrap');if(hyY!==new Date().getFullYear()){wr.scrollLeft=0;return}const f=new Date(hyY,0,1),st=new Date(f);st.setDate(1-((f.getDay()+6)%7));const wk=Math.floor((new Date()-st)/864e5/7);requestAnimationFrame(()=>{wr.scrollLeft=Math.max(0,wk*16-wr.clientWidth+60)})}
+function renderHeat(){
+ const by={};sessions.forEach(s=>{by[s.date]=by[s.date]||s.day});
+ const Y=hyY,first=new Date(Y,0,1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+ const last=new Date(Y,11,31),today=ymd(new Date());let html='',mon='',w=0,cnt=0,lastM=-1;
+ for(let d=new Date(start);d<=last||((d.getDay()+6)%7)!==0;d.setDate(d.getDate()+1)){
+  const k=ymd(d),inY=d.getFullYear()===Y,dow=(d.getDay()+6)%7;
+  if(dow===0){if(inY&&d.getMonth()!==lastM&&d.getDate()<=7||(inY&&lastM===-1)){lastM=d.getMonth();mon+=`<span style="left:${w*16}px">${d.toLocaleDateString('en-US',{month:'short'})}</span>`}w++}
+  const t=by[k];if(t&&inY)cnt++;
+  html+=`<i class="${!inY?'x':''}${t?' on':''}${k===today?' t':''}${k>today?' f':''}" ${t?`style="--dc:${typeOf(t).c}"`:''} data-d="${k}" title="${k}"></i>`;
+ }
+ $('hy').textContent=Y;$('hm').innerHTML=html;$('hmon').innerHTML=mon;$('hmon').style.width=(w*16)+'px';
+ $('hsub').textContent=`${cnt} ${cnt===1?'тренування':cnt>=2&&cnt<=4?'тренування':'тренувань'} за ${Y} рік`;
+ $('hleg').innerHTML=DK.map(k=>`<span><i style="background:${DAYS[k].c}"></i>${DAYS[k].t}</span>`).join('');
+ heatScroll();
+}
+$('hyP').addEventListener('click',()=>{hyY--;renderHeat()});
+$('hyN').addEventListener('click',()=>{hyY++;renderHeat()});
+$('hm').addEventListener('click',e=>{const c=e.target.closest('i[data-d]');if(!c||c.classList.contains('x'))return;selDay=c.dataset.d;const d=parse(selDay);cm=new Date(d.getFullYear(),d.getMonth(),1);renderCal();$('dayList').scrollIntoView({behavior:'smooth',block:'start'})});
+function renderCal(){
+ renderHeat();
+ const y=cm.getFullYear(),mo=cm.getMonth();$('mt').textContent=cm.toLocaleDateString('uk-UA',{month:'long',year:'numeric'});
+ const by={};sessions.forEach(s=>{(by[s.date]=by[s.date]||[]).push(s)});const first=(new Date(y,mo,1).getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),t=ymd(new Date());
+ let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dn">${d}</div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';
+ for(let d=1;d<=n;d++){const k=y+'-'+pad(mo+1)+'-'+pad(d);const s=by[k];h+=`<button data-d="${k}" class="${s?'on ':''}${k===t?'today ':''}${k===selDay?'sel':''}" style="${s?'--dc:'+typeOf(s[0].day).c:''}" aria-label="${d}${s?', тренування':''}">${d}</button>`}
+ $('grid').innerHTML=h;
+ $('legend').innerHTML=DK.map(k=>`<span><i style="background:${DAYS[k].c}"></i>${DAYS[k].t}</span>`).join('');
+ const now=new Date(),ws=weekStart(now);const days=new Set(sessions.map(s=>s.date));let m=0,w=0;days.forEach(d=>{const x=parse(d);if(x.getMonth()===mo&&x.getFullYear()===y)m++;if(x>=ws)w++});
+ $('kM').textContent=m;$('kW').textContent=w+'/4';$('kA').textContent=days.size;
+ const list=by[selDay]||[];
+ $('dayList').innerHTML=list.length?list.map(s=>{const D=typeOf(s.day);return `<div class="sess" style="--dc:${D.c}" data-id="${esc(s.id)}"><h3>${esc(D.t)}</h3><div class="meta">${esc(fmt(s.date))}${s.dur?' · '+mmss(s.dur):''}</div>${(s.ex||[]).map(x=>`<div class="l"><span>${esc(x.n)}</span><span>${x.sets.map(z=>esc((z.w?z.w+'×':'')+(z.r||''))).join(', ')}</span></div>`).join('')}<div class="acts"><button class="ed">Редагувати</button><button class="del">Видалити</button></div></div>`}).join(''):`<p class="empty">${esc(fmt(selDay))} — без тренування.</p>`;
+}
+$('pm').addEventListener('click',()=>{cm.setMonth(cm.getMonth()-1);renderCal()});
+$('nm').addEventListener('click',()=>{cm.setMonth(cm.getMonth()+1);renderCal()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){selDay=b.dataset.d;renderCal()}});
+$('dayList').addEventListener('click',async e=>{
+ const c=e.target.closest('.sess');if(!c)return;const s=sessions.find(x=>x.id===c.dataset.id);if(!s)return;
+ if(e.target.closest('.ed')){if(active&&!active.editId){toast('Спершу заверши поточне тренування');return}startWorkout(s.day,{day:s.day,date:s.date,start:Date.now(),editId:s.id,dur:s.dur||0,ex:s.ex.map(x=>({n:x.n,tg:((DAYS[s.day]||DAYS.mon).ex.find(y=>y[0]===x.n)||['',''])[1],sets:x.sets.map(z=>({w:z.w,r:z.r,d:true}))}))})}
+ const d=e.target.closest('.del');if(d){if(d.dataset.sure){try{await remove(s.id);toast('Видалено')}catch(_){toast('Не вдалося видалити')}}else{d.dataset.sure=1;d.textContent='Точно видалити?';setTimeout(()=>{if(d.isConnected){delete d.dataset.sure;d.textContent='Видалити'}},3000)}}
+});
+
+/* ---------- library ---------- */
+let grp='Усі';
+let XE=[],XI={},libShown=40,libIO=null;
+const UNDER=new Set(['Передпліччя','Трапеція','Шия','Задня дельта','Ротаторна манжета','Литки','Привідні й відвідні','Косі м’язи','Поперек','Кор і стабільність']);
+const SGK={chest:'Середина грудей',fdelt:'Передня дельта',sdelt:'Середня дельта',rdelt:'Задня дельта',traps:'Трапеція',bi:'Біцепс',tri:'Трицепс',fore:'Передпліччя',lats:'Найширші',mback:'Середина спини',lback:'Поперек',quad:'Квадрицепс',ham:'Задня поверхня стегна',glute:'Сідниці',calf:'Литки',abs:'Прямий м’яз',obl:'Косі м’язи',hipf:'Привідні й відвідні'};
+function esg(n){if(/Jump/.test(n))return ['Атлетизм','Стрибки і швидкість'];if(E[n][1]==='Атлетизм')return ['Атлетизм','Кидки'];if(n==='Pallof Press'||n==='Plank')return ['Прес','Кор і стабільність'];const k=((MU[n]||[[]])[0]||[])[0];let sg=SGK[k]||'Інше';if(k==='chest'){if(/Incline/.test(n))sg='Верх грудей';else if(/Dips/.test(n))sg='Низ грудей'}return [E[n][1],sg]}
+let sgSel='';
+function renderLib(){
+ $('mChips').innerHTML=GROUPS.map(g=>`<button data-g="${g}" aria-pressed="${g===grp}">${g}</button>`).join('');
+ const q=$('q').value.trim().toLowerCase();
+ const LIBX=[...PLANX,...Object.keys(E).filter(n=>!PLANX.includes(n))];
+ const inG=(g,sg)=>grp==='Усі'||(grp==='Недооцінені'?UNDER.has(sg):g===grp);
+ const A=LIBX.map(n=>{const [g,sg]=esg(n);return{n,g,sg}}).filter(o=>(grp==='Топ Джейкоба'?JPICK.has(o.n):inG(o.g,o.sg)));
+ const B=grp==='Топ Джейкоба'?[]:XE.filter(x=>!E[x.n]&&inG(x.g,x.sg));
+ const sgs=[...new Set(A.map(o=>o.sg).concat(B.map(x=>x.sg)))];
+ const showSg=!['Усі','Топ Джейкоба'].includes(grp)&&sgs.length>1;if(!sgs.includes(sgSel))sgSel='';
+ $('sgChips').hidden=!showSg;$('sgChips').innerHTML=showSg?[`<button data-sg="" aria-pressed="${!sgSel}">Усі</button>`].concat(sgs.map(x=>`<button data-sg="${esc(x)}" aria-pressed="${x===sgSel}">${esc(x)}</button>`)).join(''):'';
+ const a=A.filter(o=>(!sgSel||o.sg===sgSel)&&(!q||(o.n+' '+E[o.n][0]+' '+o.sg).toLowerCase().includes(q)));
+ const b=B.filter(x=>(!sgSel||x.sg===sgSel)&&(!q||(x.n+' '+x.u+' '+x.sg+' '+x.m.join(' ')+' '+x.eq).toLowerCase().includes(q)));
+ const total=a.length+b.length;
+ const cardsA=a.map(o=>{const n=o.n,rec=recordFor(n);return `<button class="card" data-n="${esc(n)}"><img src="img/${IMG[n]}-1.jpg" alt="" loading="lazy"><em>${rec?esc(rec)+' '+UN(n)[0]:esc(o.sg)}</em>${JPICK.has(n)?'<i class="jp">Jacob</i>':''}${PLANX.includes(n)?'<i class="inp">У програмі</i>':''}<span><b>${esc(n)}</b><small>${esc(E[n][0])}</small></span></button>`});
+ const cardsB=b.map(x=>`<button class="card" data-x="${esc(x.id)}"><div class="xi" data-bg="xs/${x.sh}.jpg" style="background-position:${(x.ce%5)/4*100}% ${Math.floor(x.ce/5)*2/7*100}%"></div><em>${esc(x.sg)}</em><span><b>${esc(x.n)}</b><small>${esc(x.u)} · ${esc(x.eq)}</small></span></button>`);
+ const all=cardsA.concat(cardsB);
+ $('libCount').textContent=total?`${total} вправ`+(grp==='Недооцінені'?' · м’язи, які часто пропускають, але вони роблять атлетичний вигляд':''):'';
+ $('libList').innerHTML=total?all.slice(0,libShown).join('')+(total>libShown?`<button class="more" id="libMore">Показати ще (${total-libShown})</button>`:''):'<p class="empty" style="grid-column:1/-1">Нічого не знайдено</p>';
+ if(libIO)libIO.disconnect();libIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const d=en.target;d.style.backgroundImage=`url(${d.dataset.bg})`;libIO.unobserve(d)}}),{rootMargin:'300px'});
+ document.querySelectorAll('#libList .xi').forEach(d=>libIO.observe(d));
+}
+function openX(id){
+ const x=XE.find(y=>y.id===id);if(!x)return;
+ openSheet(`<div class="demo xd" style="--u:url(xs/${x.sh}.jpg)"><div class="f" style="background-position:${(x.ce%5)/4*100}% ${Math.floor(x.ce/5)*2/7*100}%"></div><div class="f b" style="background-position:${(x.ce%5)/4*100}% ${(Math.floor(x.ce/5)*2+1)/7*100}%"></div><span class="ph">Початок ↔ кінець руху</span></div><h2>${esc(x.n)}</h2><div class="muted">${esc(x.u)} · ${esc(x.eq)}${x.lv?' · '+esc({beginner:'новачок',intermediate:'середній',expert:'досвідчений'}[x.lv]||x.lv):''}</div><div class="tags"><span>${esc(x.g)} · ${esc(x.sg)}</span>${x.m.map(m=>`<span>${esc(m)}</span>`).join('')}</div><h3>Які м’язи працюють</h3>${muscleMap(x.n,[x.p,x.s])}<h3>Техніка</h3><ol class="steps">${x.i.map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ol><div class="vids"><a class="yt" href="https://www.tiktok.com/search?q=${encodeURIComponent(x.n)}" target="_blank" rel="noopener">▶ TikTok</a><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.n+' technique')}" target="_blank" rel="noopener">▶ YouTube</a></div>`);
+}
+fetch('x.json').then(r=>r.json()).then(a=>{XE=Array.isArray(a)?a:[];renderLib()}).catch(()=>{});
+$('mChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){grp=b.dataset.g;sgSel='';libShown=40;renderLib()}});
+$('sgChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sgSel=b.dataset.sg;libShown=40;renderLib()}});
+$('q').addEventListener('input',()=>{libShown=40;renderLib()});
+$('libList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='libMore'){libShown+=40;renderLib();return}if(b.dataset.x)openX(b.dataset.x);else openEx(b.dataset.n)});
+
+/* ---------- progress ---------- */
+let chartRows=[];
+function renderProg(){
+ const names=[...PLANX,...Object.keys(E).filter(n=>!PLANX.includes(n))];const sel=$('exSel');const cur=sel.value||'Incline DB Press';
+ sel.innerHTML=names.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('');
+ chartRows=[];[...sessions].reverse().forEach(s=>{const x=(s.ex||[]).find(y=>y.n===cur);if(!x)return;const b=bestOf(x.sets);if(b)chartRows.push({d:s.date,...b})});
+ const best=Math.max(0,...chartRows.map(r=>r.w));const e1=Math.max(0,...chartRows.map(r=>r.w*(1+r.r/30)));
+ $('pBest').textContent=best||'—';$('p1rm').textContent=e1?Math.round(e1):'—';$('pN').textContent=chartRows.length;
+ drawChart();
+ const ws=weekStart(new Date());const bars=[];for(let i=7;i>=0;i--){const a=new Date(ws);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);const c=new Set(sessions.filter(s=>{const d=parse(s.date);return d>=a&&d<b}).map(s=>s.date)).size;bars.push([a,c])}
+ const mx=Math.max(4,...bars.map(b=>b[1]));
+ $('wbars').innerHTML=bars.map(([a,c])=>`<div><b>${c}</b><i style="height:${c/mx*100}%;opacity:${c?1:.25}"></i>${a.getDate()}.${pad(a.getMonth()+1)}</div>`).join('');
+ const recs=PLANX.map(n=>[n,recordFor(n)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+ $('prList').innerHTML=recs.length?recs.map(([n,w])=>`<div class="l"><span>${esc(n)}</span><b>${esc(w)} ${UN(n)[0]}</b></div>`).join(''):'<p class="empty">Рекорди з’являться після перших тренувань.</p>';
+}
+function drawChart(){
+ const svg=$('chart');const W=svg.clientWidth||320,H=200,pl=34,pr=12,pt=14,pb=26;
+ if(!chartRows.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mut)" font-size="14">Ще немає записів для цієї вправи</text>`;return}
+ const ws=chartRows.map(r=>r.w);const mn=Math.min(...ws),mx=Math.max(...ws);const lo=Math.max(0,mn-(mx-mn||10)*.3),hi=mx+(mx-mn||10)*.2;
+ const X=i=>pl+(chartRows.length===1?(W-pl-pr)/2:i*(W-pl-pr)/(chartRows.length-1)),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo||1));
+ let g='';for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${Math.round(v)}</text>`}
+ const pts=chartRows.map((r,i)=>[X(i),Y(r.w)]);
+ g+=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs><path d="M${pts[0][0].toFixed(1)},${H-pb}L${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}L${pts[pts.length-1][0].toFixed(1)},${H-pb}Z" fill="url(#cg)"/>`;
+ g+=`<path d="M${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+ g+=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${chartRows[i].w===mx?6:4}" fill="${chartRows[i].w===mx?'var(--acc)':'var(--card)'}" stroke="var(--acc)" stroke-width="2.5"/>`).join('');
+ const lab=[0,chartRows.length-1].filter((v,i,a)=>a.indexOf(v)===i);g+=lab.map(i=>`<text x="${X(i)}" y="${H-6}" text-anchor="${i?'end':'start'}" font-size="11" fill="var(--mut)">${esc(parse(chartRows[i].d).toLocaleDateString('uk-UA',{day:'numeric',month:'short'}))}</text>`).join('');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+$('exSel').addEventListener('change',renderProg);
+const chartRO=new ResizeObserver(()=>{if(view==='prog')drawChart()});chartRO.observe($('chart'));
+
+/* ---------- stretching ---------- */
+const S={
+'st-chest-and-front-of-shoulder-stretch':['Chest & Front Delt Stretch','Розтяжка грудей і передньої дельти',['Груди','Передня дельта'],0,['Візьми палицю або рушник широким хватом над головою.','Повільно заведи руки назад за голову, груди вперед.','Тримай, дихай рівно, без болю.']],
+'st-upward-stretch':['Overhead Reach','Витягування вгору',['Найширші','Плечі'],0,['Зчепи пальці, руки вгору долонями до стелі.','Тягнися вгору, ніби хочеш стати вищим.','Злегка нахиляйся вліво-вправо, щоб розтягнути боки.']],
+'st-shoulder-stretch':['Cross-Body Shoulder Stretch','Розтяжка плеча через груди',['Задня дельта','Верх спини'],1,['Заведи пряму руку через груди.','Другою рукою притисни її за лікоть до себе.','Плече опущене, не піднімай його до вуха.']],
+'st-triceps-stretch':['Triceps Stretch','Розтяжка трицепса',['Трицепс','Найширші'],1,['Підніми руку, зігни в лікті, кисть за спину.','Другою рукою м’яко тисни на лікоть униз.','Корпус рівний, не прогинайся.']],
+'st-upper-back-stretch':['Upper Back Stretch','Розтяжка верху спини',['Верх спини','Ромбоподібні'],0,['Зчепи руки перед собою на рівні грудей.','Округли верх спини, тягнись руками вперед.','Відчуй розтягнення між лопатками.']],
+'st-kneeling-hip-flexor':['Kneeling Hip Flexor','Згиначі стегна на коліні',['Згиначі стегна','Квадрицепс'],1,['Стань у випад, заднє коліно на килимку.','Підкрути таз і подайся стегнами вперед.','Корпус рівний — тягне спереду стегна задньої ноги.']],
+'st-cat-stretch':['Cat-Cow','Кішка-корова',['Поперек','Вся спина'],0,['На руках і колінах, спина рівна.','На видиху округли спину вгору, на вдиху прогни вниз.','Повільно, 8–10 повторів за час вправи.']],
+'st-childs-pose':['Child’s Pose','Поза дитини',['Поперек','Найширші'],0,['Сядь на п’яти, коліна трохи розведені.','Ляж грудьми на стегна, руки витягни вперед.','Тягнися руками далі, розслаб поперек.']],
+'st-spinal-stretch':['Seated Spinal Twist','Скручування спини сидячи',['Середина спини','Косі'],1,['Сядь рівно на стілець або лаву.','Розвернися корпусом убік, тримаючись за спинку.','Тягнися маківкою вгору під час скручування.']],
+'st-dancers-stretch':['Dancer’s Twist','Скручування сидячи на підлозі',['Поперек','Сідниці'],1,['Сидячи, переклади зігнуту ногу через пряму.','Протилежним ліктем впрись у коліно і розвернися.','Спина пряма, дихай спокійно.']],
+'st-hug-knees-to-chest':['Knees to Chest','Коліна до грудей',['Поперек'],0,['Ляж на спину, підтягни обидва коліна до грудей.','Обхопи їх руками і м’яко притисни.','Можна злегка погойдатися з боку в бік.']],
+'st-knee-across-the-body':['Lying Spinal Twist','Скручування лежачи',['Поперек','Сідниці'],1,['Лежачи на спині, переведи зігнуте коліно через тіло.','Плечі залишаються на підлозі.','Подивись у протилежний бік.']],
+'st-intermediate-hip-flexor-and-quad-stretch':['Hip Flexor & Quad Stretch','Згиначі стегна і квадрицепс',['Квадрицепс','Згиначі стегна'],1,['Лежачи, візьми стопу рукою або резинкою.','Тягни п’яту до сідниці, коліно назад.','Таз нерухомий, тягне спереду стегна.']],
+'st-hamstring-stretch':['Lying Hamstring Stretch','Задня поверхня стегна лежачи',['Задня поверхня стегна'],1,['Лежачи, підніми пряму ногу, накинь резинку або рушник на стопу.','Тягни ногу до себе, коліно пряме.','Друга нога лежить на підлозі.']],
+'st-one-knee-to-chest':['Glute Stretch','Розтяжка сідниць',['Сідниці','Поперек'],1,['Лежачи, притягни одне коліно до грудей.','Можна тягнути його до протилежного плеча.','Друга нога пряма на підлозі.']],
+'st-groin-and-back-stretch':['Butterfly Stretch','Метелик',['Привідні м’язи','Пах'],0,['Сидячи, з’єднай стопи, коліна в сторони.','Тримай стопи руками, нахиляйся вперед з рівною спиною.','Ліктями м’яко тисни на коліна вниз.']],
+'st-quad-stretch':['Side-Lying Quad Stretch','Квадрицепс лежачи на боці',['Квадрицепс'],1,['Ляж на бік, візьми верхню стопу рукою.','Тягни п’яту до сідниці, коліно трохи назад.','Коліна разом.']],
+'st-calf-stretch-hands-against-wall':['Wall Calf Stretch','Литки біля стіни',['Литки','Ахілл'],1,['Руки в стіну, одна нога позаду.','П’ята задньої ноги притиснута до підлоги.','Подайся вперед, поки не відчуєш литку.']],
+'st-runners-stretch':['Runner’s Stretch','Розтяжка бігуна',['Задня поверхня стегна','Литки'],1,['Нога вперед на п’яту, носок до себе.','Нахились до неї з рівною спиною.','Тримай без пружинення.']],
+'st-worlds-greatest-stretch':['World’s Greatest Stretch','Найкраща розтяжка',['Стегна','Пах','Грудний відділ'],1,['Глибокий випад, руки на підлогу всередині передньої стопи.','Опусти лікоть до підлоги, потім розвернися рукою вгору.','Повільно, по 3–5 повторів на бік.']],
+'st-standing-hip-flexors':['Standing Hip Flexor','Згиначі стегна стоячи',['Згиначі стегна'],1,['Довгий випад, задня нога пряма.','Підкрути таз, подайся вперед.','Руки на поясі, корпус рівний.']],
+'st-seated-floor-hamstring-stretch':['Seated Hamstring Stretch','Задня поверхня сидячи',['Задня поверхня стегна','Поперек'],1,['Сидячи, одна нога пряма, друга зігнута.','Нахиляйся до прямої ноги з рівною спиною.','Тягнися руками до стопи.']],
+'st-it-band-and-glute-stretch':['IT Band & Glute','Сідниці й зовнішня сторона стегна',['Сідниці','Зовнішня сторона стегна'],1,['Лежачи, переведи пряму ногу через тіло резинкою або рукою.','Плечі на підлозі.','Відчуй розтягнення збоку стегна.']],
+'st-standing-gastrocnemius-calf-stretch':['Step Calf Stretch','Литки на сходинці',['Литки'],1,['Носок на сходинку або платформу, п’ята на підлозі.','Ногу тримай прямою.','Подайся корпусом уперед.']]
+};
+const RT=[
+ {id:'upper',t:'Upper Body',d:'Mon · Fri',ua:'Груди, плечі, руки, спина після жиму і тяги',days:[1,5],l:['st-chest-and-front-of-shoulder-stretch','st-upward-stretch','st-shoulder-stretch','st-triceps-stretch','st-upper-back-stretch','st-kneeling-hip-flexor']},
+ {id:'back',t:'Back & Spine',d:'Tue · Sat · Sun',ua:'Вся спина і поперек, щоб не затискало',days:[2,6,0],l:['st-cat-stretch','st-childs-pose','st-spinal-stretch','st-dancers-stretch','st-hug-knees-to-chest','st-knee-across-the-body']},
+ {id:'legs',t:'Legs & Hips',d:'Thu',ua:'Стегна, задня поверхня, сідниці, пах, литки',days:[4],l:['st-intermediate-hip-flexor-and-quad-stretch','st-hamstring-stretch','st-one-knee-to-chest','st-groin-and-back-stretch','st-quad-stretch','st-calf-stretch-hands-against-wall']},
+ {id:'football',t:'After Football',d:'Tue · Wed',ua:'Після гри: швидкість і профілактика травм',days:[2,3],l:['st-runners-stretch','st-worlds-greatest-stretch','st-standing-hip-flexors','st-seated-floor-hamstring-stretch','st-it-band-and-glute-stretch','st-standing-gastrocnemius-calf-stretch']}
+];
+const W={
+'wu-cardio':['Cardio Machine','Кардіо: доріжка, велосипед або еліпс',['Все тіло','Пульс'],0,['Легкий темп, можна розмовляти.','Пульс трохи піднявся, тіло тепле, легкий піт.','Не втомлюйся — це лише розігрів.'],'легкий темп'],
+'wu-neck':['Neck Rolls','Шия: нахили і повороти',['Шия'],0,['Повільні нахили голови вперед-назад і вбік.','Потім повороти вліво-вправо.','Без різких рухів.'],'повільно'],
+'wu-shoulders':['Shoulder Rolls','Плечі: обертання',['Плечі','Трапеція'],0,['Пальці на плечах або руки вздовж тіла.','Великі кола плечима вперед.','Потім назад.'],'вперед і назад'],
+'wu-elbows':['Elbow Circles','Лікті: обертання',['Лікті','Передпліччя'],0,['Руки перед собою, лікті трохи зігнуті.','Обертай передпліччя в ліктях.','Всередину і назовні.'],'в обидва боки'],
+'wu-wrists':['Wrist Circles','Кисті: обертання',['Кисті','Передпліччя'],0,['Зчепи пальці в замок або обертай кожну кисть окремо.','Повільні кола.','В обидва боки.'],'в обидва боки'],
+'wu-torso':['Torso Rotation','Корпус: повороти і нахили',['Косі','Поперек'],0,['Ноги на ширині плечей, руки перед собою.','Повороти корпусу вліво-вправо, таз на місці.','Потім нахили в сторони.'],'плавно'],
+'wu-knees':['Knee Circles','Коліна: обертання',['Коліна'],0,['Ноги разом, коліна трохи зігнуті, руки на колінах.','Обертай коліна по колу.','В обидва боки.'],'в обидва боки'],
+'wu-ankles':['Ankle Circles','Гомілкостоп: обертання',['Гомілкостоп','Литки'],0,['Носок на підлозі, п’ята піднята.','Обертай стопою по колу.','Кожною ногою, в обидва боки.'],'кожною ногою'],
+'wu-rope':['Jump Rope / Light Jog','Скакалка або легкий біг',['Все тіло','Пульс'],0,['Легкий темп, на носках.','Немає скакалки — біг на місці або велотренажер.','Мета — розігрітися до легкого поту.'],'легкий темп'],
+'wu-arm-circles':['Arm Circles','Кола руками',['Плечі'],0,['Руки в сторони, маленькі кола вперед.','Поступово збільшуй амплітуду.','Другу половину часу — назад.'],'вперед і назад'],
+'wu-dislocates':['Band / Stick Pass-Through','Прокрути з резинкою або палицею',['Плечі','Груди'],0,['Візьми резинку або палицю широким хватом.','Прямими руками переведи над головою за спину і назад.','Повільно, без болю. Тісно — бери ширше.'],'10 повторів'],
+'wu-pull-apart':['Band Pull-Apart','Розведення резинки',['Задня дельта','Лопатки'],0,['Резинка перед собою на рівні плечей, руки прямі.','Розтягни в сторони, зводячи лопатки.','Повільно повертай назад.'],'15 повторів'],
+'wu-ext-rot':['Band External Rotation','Зовнішня ротація плеча',['Ротаторна манжета'],1,['Лікоть притиснутий до боку, зігнутий під 90°.','Розвертай передпліччя назовні, лікоть не відводь.','Повільно назад. Резинка легка.'],'12 повторів'],
+'wu-scap-pull':['Scapular Pull-Up','Підтягування лопатками',['Лопатки','Найширші'],0,['Вис на турніку, руки прямі.','Опусти плечі вниз, ніби ховаєш лопатки в задні кишені.','Тіло піднімається на кілька см, руки не згинай.'],'10 повторів'],
+'wu-pushup':['Push-Ups','Віджимання',['Груди','Трицепс','Плечі'],0,['Упор лежачи, тіло рівне.','Опускайся грудьми до підлоги, лікті під 45°.','Спокійно, це розминка, а не підхід до втоми.'],'10 повторів'],
+'wu-face-pull':['Light Face Pull','Тяга до обличчя (легко)',['Задня дельта','Ротаторна манжета'],0,['Легка вага на блоці, канат на рівні обличчя.','Тягни до лоба, лікті високо, кисті назовні.','Це активація: вага дуже легка.'],'15 повторів'],
+'wu-inchworm':['Inchworm','Гусениця',['Задня поверхня','Плечі','Кор'],0,['Нахились і постав руки на підлогу.','Переступай руками вперед до упору лежачи.','Повертайся руками до ніг і вставай.'],'5 повторів'],
+'wu-bw-squat':['Bodyweight Squat','Присідання з власною вагою',['Квадрицепс','Сідниці'],0,['Ноги на ширині плечей.','Сідай глибоко, спина рівна, п’яти на підлозі.','Перші повтори повільно, останні — швидше.'],'15 повторів'],
+'wu-walk-lunge':['Walking Lunge','Випади в русі',['Квадрицепс','Сідниці','Згиначі стегна'],0,['Крок уперед, заднє коліно майже до підлоги.','Корпус рівний.','Переходь у наступний випад іншою ногою.'],'по 8 на ногу'],
+'wu-glute-bridge':['Single-Leg Glute Bridge','Сідничний міст на одній нозі',['Сідниці','Задня поверхня'],1,['Лежачи, одна нога зігнута, друга піднята.','Піднімай таз, тиснучи п’ятою в підлогу.','Нагорі стисни сідниці на секунду.'],'10 повторів'],
+'wu-hip-circles':['Standing Hip Circles','Кола стегном стоячи',['Тазостегновий суглоб'],0,['Стоячи, підніми коліно.','Обводь ним велике коло назовні.','Чергуй ноги, потім у інший бік.'],'по 5 кожною ногою'],
+'wu-monster':['Monster Walk','Ходьба з резинкою',['Середня сідниця'],0,['Резинка вище колін або на щиколотках.','Напівприсід, кроки в сторону і по діагоналі.','Коліна не заводь всередину.'],'по 10 кроків'],
+'wu-skip':['Fast Skipping','Швидкі підскоки',['Литки','Швидкість'],0,['Підскоки з високим коліном.','Швидкий контакт стопи з підлогою.','Активна робота руками. Після цього ноги готові до стрибків.'],'2 × 15 м'],
+'wu-carioca':['Carioca','Каріока (схрестний крок)',['Стегна','Координація'],0,['Рух боком.','Ноги схрещуються спереду і ззаду.','Розвертай таз, плечі рівно. Потім в інший бік.'],'2 × 15 м']
+};
+const JOINT=[['wu-neck',20],['wu-shoulders',20],['wu-arm-circles',20],['wu-elbows',20],['wu-wrists',20],['wu-torso',20],['wu-hip-circles',20],['wu-knees',20],['wu-ankles',20]];
+const WU={
+ upper:{t:'Upper Body',ua:'Кардіо → суглоби → плечі й груди',l:[['wu-cardio',300],...JOINT,['wu-dislocates',30],['wu-pull-apart',30],['wu-pushup',30]]},
+ pull:{t:'Back & Shoulders',ua:'Кардіо → суглоби → спина й плечі',l:[['wu-cardio',300],...JOINT,['wu-pull-apart',30],['wu-scap-pull',30],['wu-face-pull',30]]},
+ lower:{t:'Legs & Speed',ua:'Кардіо → динаміка на ноги',l:[['wu-cardio',300],['wu-hip-circles',30],['wu-bw-squat',30],['wu-walk-lunge',40],['wu-glute-bridge',30],['wu-skip',30]]}
+};
+const wuOf=k=>{const t=(DAYS[k]&&DAYS[k].t)||'';return WU[/Lower|Legs/.test(t)?'lower':/^Pull/.test(t)?'pull':'upper']};
+const GX=k=>S[k]||W[k];
+const wuSteps=r=>{const st=[];r.l.forEach(([k,sec])=>{if(GX(k)[3]){st.push([k,'Ліва сторона',sec]);st.push([k,'Права сторона',sec])}else st.push([k,'',sec])});return st};
+const wuMin=r=>Math.round(wuSteps(r).reduce((a,x)=>a+x[2]+5,0)/60);
+let lastWu='mon';const wuDone=new Set();let wuDate='';
+function wuOpen(k){lastWu=k;const td=ymd(new Date());if(wuDate!==td){wuDone.clear();wuDate=td}const r=wuOf(k);openSheet(`<div class="wu"><h2>Розминка · ${esc(r.t)}</h2><div class="muted">${esc(r.ua)} · ~${wuMin(r)} хв</div><div class="stl">${r.l.map(([x,sec],i)=>{const e=GX(x);const d=wuDone.has(k+i);return `<div class="wrw${d?' dn':''}"><button data-wx="${x}"><img src="img/${x}-1.jpg" alt=""><span><b>${esc(e[1])}</b><small>${esc(e[5]||e[0])} · ${sec>=60?Math.round(sec/60)+' хв':sec+' сек'}${e[3]?' на бік':''}</small></span></button><button class="wck" data-wck="${i}" aria-pressed="${d}" aria-label="Виконано">✓</button></div>`}).join('')}</div><button class="go" data-wgo="${k}">${active?'До тренування':'Почати тренування'}</button><h3>Потім — розминочні підходи</h3><div class="ex1">Перед першою важкою вправою: <b>1)</b> ~50% робочої ваги × 8 <b>2)</b> ~75% × 3–4. Потім робочі підходи. Їх не відмічай.</div></div>`)}
+const HOLD=30;
+const rtMin=r=>Math.round(r.l.reduce((a,k)=>a+HOLD*(S[k][3]?2:1)+5,0)/60);
+function strHome(){
+ $('strList').hidden=true;$('strHome').hidden=false;const wd=new Date().getDay();
+ $('strHome').innerHTML=`<div class="tip"><b>Як тягнутися:</b> після тренування, коли м’язи теплі. Тримай кожну позу 30 секунд, дихай рівно, тягни до легкого натягу, без болю і без пружинення. Перед грою краще динамічна розминка, а статична розтяжка — після.</div>`+RT.map(r=>`<button class="rt" data-r="${r.id}" style="background-image:url(img/${r.l[0]}-1.jpg)"><span class="bd${r.days.includes(wd)?' now':''}">${r.days.includes(wd)?'Сьогодні · ':''}${esc(r.d)}</span><h3>${esc(r.t)}</h3><p>${esc(r.ua)}</p><p>${r.l.length} вправ · ~${rtMin(r)} хв</p></button>`).join('');
+}
+function strList(id){
+ const r=RT.find(x=>x.id===id);$('strHome').hidden=true;const L=$('strList');L.hidden=false;
+ L.innerHTML=`<button class="back" id="stBack">‹ Усі розтяжки</button><div class="rt" style="background-image:url(img/${r.l[0]}-1.jpg);min-height:120px"><span class="bd">${esc(r.d)}</span><h3>${esc(r.t)}</h3><p>${esc(r.ua)} · ~${rtMin(r)} хв</p></div><div class="stl">${r.l.map(k=>`<button data-s="${k}"><img src="img/${k}-1.jpg" alt="" loading="lazy"><span><b>${esc(S[k][0])}</b><small>${esc(S[k][1])}</small></span><span class="tg">${S[k][3]?'30с × 2':'30с'}</span></button>`).join('')}</div>`;
+ window.scrollTo(0,0);
+}
+function openStretch(k){
+ const e=S[k];
+ openSheet(`<div class="demo"><img src="img/${k}-0.jpg" alt=""><img class="b" src="img/${k}-1.jpg" alt=""><span class="ph">Початок ↔ кінець</span></div><h2>${esc(e[0])}</h2><div class="muted">${esc(e[1])}</div><div class="tags">${e[2].map(m=>`<span>${esc(m)}</span>`).join('')}<span>${e[3]?'30 сек на кожен бік':'30 сек'}</span></div><h3>Як робити</h3><ol class="steps">${e[4].map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol><div class="vids"><a class="yt" href="https://www.tiktok.com/search?q=${encodeURIComponent(e[0]+' stretch')}" target="_blank" rel="noopener">▶ TikTok</a><a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e[0]+' stretch how to')}" target="_blank" rel="noopener">▶ YouTube</a></div>`);
+}
+let pl=null;
+function play(id){
+ const r=RT.find(x=>x.id===id);const steps=[];r.l.forEach(k=>{if(S[k][3]){steps.push([k,'Ліва сторона',HOLD]);steps.push([k,'Права сторона',HOLD])}else steps.push([k,'',HOLD])});
+ pl={steps,i:0,end:Date.now()+HOLD*1000,rem:HOLD,run:true,t:null,kind:'str'};awake(true);
+ openSheet('<div class="pl" id="pl"></div>');plDraw();clearInterval(pl.t);pl.t=setInterval(plTick,1000);
+}
+function wplay(k){const steps=wuSteps(wuOf(k));pl={steps,i:0,end:Date.now()+steps[0][2]*1000,rem:steps[0][2],run:true,t:null,kind:'wu',day:k};awake(true);openSheet('<div class="pl" id="pl"></div>');plDraw();clearInterval(pl.t);pl.t=setInterval(plTick,1000)}
+function plDraw(){
+ if(!pl||!$('pl'))return;const [k,side]=pl.steps[pl.i];const e=GX(k);
+ $('pl').innerHTML=`<div class="demo"><img src="img/${k}-0.jpg" alt=""><img class="b" src="img/${k}-1.jpg" alt=""></div><div class="muted">${pl.i+1} / ${pl.steps.length}</div><h2>${esc(e[0])}</h2><div class="muted">${esc(e[1])}</div><div class="tm" id="plT">${mmssS(plLeft())}</div><div class="side">${esc([side,e[5]].filter(Boolean).join(' · '))}</div><div class="bar2"><i style="width:${(pl.i/pl.steps.length*100).toFixed(1)}%"></i></div><div class="muted" style="font-size:14px">${esc(e[4][0])}</div><div class="ctl"><button data-a="prev">‹ Назад</button><button class="pp" data-a="pp">${pl.run?'Пауза':'Продовжити'}</button><button data-a="next">Далі ›</button></div>`;
+}
+function plLeft(){return pl.run?Math.max(0,Math.ceil((pl.end-Date.now())/1000)):pl.rem}
+function plTick(){
+ if(!pl||!$('pl')){clearInterval(pl&&pl.t);pl=null;return}
+ if(!pl.run)return;let adv=false;
+ while(Date.now()>=pl.end&&pl.i<pl.steps.length-1){pl.i++;pl.end+=pl.steps[pl.i][2]*1000;adv=true}
+ if(Date.now()>=pl.end){beep(3);clearInterval(pl.t);awake(!!active);if(pl.kind==='wu'){const dk=pl.day;$('pl').innerHTML=`<div class="sum"><h2>Розминку завершено 🔥</h2><div class="muted">Тіло готове. Перед першою важкою вправою зроби 2 розминочні підходи: ~50% × 8 і ~75% × 3–4.</div><button id="plDone">${active?'До тренування':'Почати тренування'}</button></div>`;$('plDone').addEventListener('click',()=>{closeSheet();if(active)show('work');else startWorkout(dk)})}else{$('pl').innerHTML='<div class="sum"><h2>Розтяжку завершено</h2><div class="muted">Чудова робота. Тіло скаже дякую на наступному тренуванні.</div><button id="plDone">Готово</button></div>';$('plDone').addEventListener('click',closeSheet)}pl=null;return}
+ if(adv){beep(2);plDraw();return}
+ const l=plLeft();if(l<=3&&l>0&&l!==pl.lb){pl.lb=l;beep(1,true)}
+ const t=$('plT');if(t)t.textContent=mmssS(l);
+}
+$('sheetBody').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!pl)return;const a=b.dataset.a;const setStep=()=>{const sec=pl.steps[pl.i][2];pl.rem=sec;pl.end=Date.now()+sec*1000};if(a==='pp'){if(pl.run){pl.rem=plLeft();pl.run=false}else{pl.end=Date.now()+pl.rem*1000;pl.run=true}}else if(a==='next'&&pl.i<pl.steps.length-1){pl.i++;setStep()}else if(a==='prev'&&pl.i>0){pl.i--;setStep()}plDraw()});
+$('v-str').addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r){strList(r.dataset.r);return}if(e.target.closest('#stBack')){strHome();return}const p=e.target.closest('[data-play]');if(p){play(p.dataset.play);return}const s=e.target.closest('[data-s]');if(s)openStretch(s.dataset.s)});
+
+/* ================= BOOT ================= */
+refresh();
+if(active){renderWork();show('work');awake(true);try{const r=JSON.parse(localStorage.getItem('gymlog-rest')||'null');if(r&&r.end>Date.now()){rest.total=r.total;rest.end=r.end;$('rest').classList.add('on');rest.t=setInterval(restTick,250);restTick()}}catch(_){}}else show('today');
+init();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}</script>
+</body>
+</html>
