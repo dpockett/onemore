@@ -374,7 +374,7 @@ const DAYS_A={
  mon:{d:'Mon',t:'Upper Power',full:'Chest · back · shoulders · arms · abs',c:'var(--mon)',ex:[['Overhead Slam','2 × 5'],['Barbell Bench Press','3 × 6–10'],['Pull-Ups','3 × 6–10'],['Smith Shoulder Press','3 × 8–12'],['Chest-Supported Row','3 × 8–12'],['Cable Lateral Raise','3 × 10–15'],['Overhead Cable Extension','2 × 10–12'],['Preacher Curl','2 × 8–12'],['Cable Crunch','3 × 10–15']]},
  tue:{d:'Tue',t:'Lower Power',full:'Jumps · quads · hamstrings · calves · abs',c:'var(--tue)',ex:[['Box Jump','3 × 3'],['Hack Squat / Leg Press','3 × 8–12'],['Romanian Deadlift','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Leg Extension','2 × 10–15'],['Standing Calf Raise','2 × 10–15'],['Hanging Leg Raise','3 × 10–15']]},
  thu:{d:'Thu',t:'Upper Build',full:'Chest · back · delts · arms · abs',c:'var(--thu)',ex:[['Incline Smith Press','3 × 6–10'],['Lat Pulldown','3 × 8–12'],['DB Lateral Raise','3 × 10–15'],['Low-to-High Cable Fly','2 × 10–15'],['Reverse Pec Deck','3 × 10–15'],['Spider Curl','2 × 10–12'],['EZ-Bar Skull Crusher','2 × 10–12'],['Cable Crunch','3 × 10–15']]},
- fri:{d:'Fri',t:'Legs + Shoulders',full:'Jumps · legs · shoulders · arms · abs',c:'var(--fri)',ex:[['Broad Jump','3 × 3'],['Bulgarian Split Squat','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Smith Shoulder Press','2 × 8–12'],['DB Lateral Raise','3 × 10–15'],['Rear Delt Fly','3 × 12–15'],['Hammer Curl','2 × 10–12'],['Triceps Pushdown','2 × 10–12'],['Standing Calf Raise','2 × 10–15'],['Hanging Leg Raise','3 × 10–15']]}
+ fri:{d:'Fri',t:'Legs + Shoulders',full:'Jumps · legs · shoulders · arms · abs',c:'var(--fri)',ex:[['Broad Jump','3 × 3'],['Bulgarian Split Squat','3 × 8–12'],['Seated Leg Curl','2 × 8–12'],['Smith Shoulder Press','2 × 8–12'],['DB Lateral Raise','3 × 10–15'],['Single-Arm Rear Delt Fly','3 × 12–15'],['Hammer Curl','2 × 10–12'],['Triceps Pushdown','2 × 10–12'],['Standing Calf Raise','2 × 10–15'],['Hanging Leg Raise','3 × 10–15']]}
 };
 const PROGS={athlete:{n:'ATHLETE',sub:'Upper · Lower · Upper · Lower',d:DAYS_A},jacob:{n:'PPL × UL',sub:'Jacob',d:DAYS_J}};
 let PROG=(()=>{try{return localStorage.getItem('gymlog-prog')||'athlete'}catch(e){return 'athlete'}})();if(!PROGS[PROG])PROG='athlete';
@@ -533,11 +533,12 @@ IMG["Lying Leg Curl"]="lying-leg-curls";
 IMG["Nordic Curl"]="natural-glute-ham-raise";
 IMG["Seated Calf Raise"]="seated-calf-raise";
 IMG["Barbell Squat"]="barbell-squat";
-E["Rear Delt Fly"]=["Зворотні розведення на кросовері (задня дельта)", "Плечі", ["Задня дельта", "Верх спини"], "x", ["Блоки кросовера вгорі, на рівні плечей або трохи вище. Візьми троси навхрест: лівою рукою правий, правою — лівий. Можна й однією рукою, ставши боком.", "Руки майже прямі, лікті трохи зігнуті. Розводь руки назад і в сторони, ведучи ліктями, до лінії плечей. Пауза 1 сек.", "Повільно повертай 2–3 сек, не кидаючи вагу."], ["Згинаєш лікті й тягнеш, як тягу — тоді працює спина, а не дельта.", "Відкидаєш корпус назад — стій рівно.", "Заважка вага — бери легку, головне контроль і пауза."]];
-MU["Rear Delt Fly"]=[["rdelt"], ["mback","traps"]];
-IMG["Rear Delt Fly"]="cable-rear-delt-fly";
-PG["Rear Delt Fly"]="Добирай до 15 з паузою в кінці → +1 плитка.";
-FX["Rear Delt Fly"]="Руки майже прямі, ведеш ліктями назад до лінії плечей, пауза 1 сек, вниз 3 сек. Корпус нерухомий.";
+E["Single-Arm Rear Delt Fly"]=["Зворотні розведення на кросовері однією рукою (задня дельта)", "Плечі", ["Задня дельта", "Верх спини"], "x", ["Блок кросовера вгорі, на рівні плечей або трохи вище. Стань боком і візьми ручку дальньою рукою — трос іде перед тобою навскіс.", "Рука майже пряма, лікоть трохи зігнутий. Тягни назад і в сторону, ведучи ліктем, до лінії плеча. Пауза 1 сек.", "Повільно повертай 2–3 сек. Спочатку всі повтори лівою, потім правою."], ["Згинаєш лікоть і тягнеш, як тягу — тоді працює спина, а не дельта.", "Повертаєш корпус за рукою — стій нерухомо.", "Заважка вага — бери легку, головне контроль і пауза."]];
+MU["Single-Arm Rear Delt Fly"]=[["rdelt"], ["mback","traps"]];
+IMG["Single-Arm Rear Delt Fly"]="cable-rear-delt-fly";
+PG["Single-Arm Rear Delt Fly"]="Добирай до 15 на кожну руку з паузою в кінці → +1 плитка.";
+FX["Single-Arm Rear Delt Fly"]="Однією рукою: спершу ліва, потім права. Стоїш боком, корпус не крутиться, рука майже пряма, пауза 1 сек. На фото показано двома руками — рух той самий.";
+
 
 
 
