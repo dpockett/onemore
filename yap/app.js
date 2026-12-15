@@ -261,7 +261,7 @@ document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-selecte
 $('seg').classList.toggle('on',nv==='learn');
 document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0);
 if(v==='path'){viewStage=null;renderPath();const h=$('here');if(h)h.scrollIntoView({block:'center'})}if(v==='today')renderToday();if(v==='cards'){shown=false;renderCard()}if(v==='quiz')renderQuiz();if(v==='slang')renderSlang();if(v==='words')renderList();if(v==='chats'){openChat=null;renderChats()}if(v==='clips')renderClips();if(v==='stats')renderStats()}
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz();show(b.dataset.v)}});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
 
 head();renderPath();setTimeout(()=>{const h=$('here');if(h)h.scrollIntoView({block:'center'})},60);
