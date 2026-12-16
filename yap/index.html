@@ -119,7 +119,8 @@ h2{font-family:var(--d);font-size:28px;line-height:1.05;margin:4px 0 14px;letter
 </style>
 <section class="view" id="v-today">
 <div class="hero"><small id="dMeta"></small><b id="dTopic"></b><p id="dTask"></p></div>
-<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1f1f1f" stroke-width="5"/><circle id="ringC" cx="18" cy="18" r="15" fill="none" stroke="#d4ff3f" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="dCnt">0 / 4 done</b><span class="mut">Закрой все 4, и чекпоинт станет зелёным</span></div></div>
+<button class="lstart" id="lsStart"></button>
+<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1f1f1f" stroke-width="5"/><circle id="ringC" cx="18" cy="18" r="15" fill="none" stroke="#d4ff3f" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="dCnt">0 / 4 done</b><span class="mut">Урок дня = чекпоинт. Остальное даёт бонус XP</span></div></div>
 <div class="win" id="win">Checkpoint cleared. One step closer to B1.</div>
 <div id="tasks"></div>
 <p class="tip mut">Для урока напиши Claude в проекте «урок».</p>
@@ -276,6 +277,88 @@ h3.s{font-family:var(--d);font-size:20px;margin:24px 0 10px}
 .inst{display:none;position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6;max-width:536px;margin:0 auto;background:var(--lime);color:#0a0a0a;border-radius:18px;padding:12px 14px;font-weight:600;font-size:14px}
 .inst b{display:block}
 </style>
+<style>
+.lstart{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin-top:12px;background:#fff;color:#0a0a0a;border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #9a9a9a;text-align:left}
+.lstart b{font-family:var(--d);font-size:24px;line-height:1.1}.lstart span{font-weight:600;font-size:14px;opacity:.7}
+.lstart:active{transform:translateY(4px);box-shadow:0 2px 0 #9a9a9a}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translate(-50%,20px);opacity:0;z-index:9;background:#fff;color:#0a0a0a;font-weight:800;font-size:14px;border-radius:99px;padding:10px 18px;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#lesson{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+#lesson.on{display:flex;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.ltop{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 18px 8px;max-width:600px;margin:0 auto;width:100%}
+.lx{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--c1);flex:none}
+.lx svg{width:20px;height:20px}
+.lbar{flex:1;height:16px;border-radius:99px;background:var(--c2);overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .45s cubic-bezier(.3,1.2,.5,1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.combo{font-family:var(--d);font-size:16px;color:#ff7a1a;min-width:0;opacity:0;transform:scale(.6);transition:.25s}
+.combo.on{opacity:1;transform:scale(1)}
+.ltitle{font-size:12px;font-weight:800;color:var(--mut);text-align:center;margin:-2px 0 0}
+.lbody{flex:1;overflow-y:auto;padding:14px 20px 20px;max-width:600px;margin:0 auto;width:100%}
+.lk{font-family:var(--d);font-size:24px;line-height:1.1;margin:6px 0 16px}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0}
+.icard{background:var(--c1);border:2px solid var(--line);border-radius:26px;padding:26px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.tag2{font-size:12px;font-weight:800;background:var(--c2);border-radius:99px;padding:4px 12px;color:var(--mut)}
+.ien{font-family:var(--d);font-size:clamp(30px,9vw,44px);line-height:1.05}.ien.sm{font-size:clamp(22px,6vw,28px)}
+.iru{font-size:20px;font-weight:800;color:var(--lime)}.iex{color:var(--mut);font-style:italic}
+.say2{display:flex;align-items:center;gap:8px;background:var(--c2);border-radius:99px;padding:10px 18px;font-weight:800;min-height:44px;margin-top:6px}
+.say2 svg{width:18px;height:18px}.say2.sm{padding:10px;margin:0 0 12px}
+.qbig{font-family:var(--d);font-size:clamp(26px,8vw,36px);line-height:1.08;margin-bottom:10px}
+.opts{display:grid;gap:10px;margin-top:8px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{background:var(--c1);border:2px solid var(--line);border-radius:18px;padding:15px 16px;font-weight:700;font-size:16px;text-align:left;box-shadow:0 4px 0 #000;transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.opt.sel{border-color:var(--lime);background:#1c2a00;color:var(--lime)}
+.opt.right{border-color:var(--lime);background:var(--lime);color:#0a0a0a}.opt.wrong{border-color:var(--red);background:var(--red);color:#fff}
+.bigplay{width:110px;height:110px;border-radius:32px;background:var(--lime);color:#0a0a0a;display:grid;place-items:center;margin:10px auto 8px;box-shadow:0 6px 0 var(--limeD)}
+.bigplay svg{width:46px;height:46px}.slow{display:block;margin:0 auto 14px;font-weight:800;color:var(--mut);min-height:40px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mgrid>div{display:grid;gap:10px;align-content:start}
+.mt{min-height:58px;border-radius:16px;background:var(--c1);border:2px solid var(--line);font-weight:700;font-size:15px;padding:8px 10px;box-shadow:0 4px 0 #000;line-height:1.2}
+.mt.ru{font-size:14px;font-weight:600}
+.mt.sel{border-color:var(--lime);color:var(--lime)}
+.mt.ok{opacity:.25;border-color:var(--lime);box-shadow:none}
+.mt.bad{border-color:var(--red);background:#3a0d0d;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bubble{display:inline-block;background:var(--c2);border-radius:20px 20px 20px 6px;padding:12px 16px;font-size:18px;font-weight:600}
+.line{min-height:112px;border-bottom:2px solid var(--line);margin:18px 0;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding-bottom:10px;background:repeating-linear-gradient(transparent 0 52px,var(--line) 52px 54px)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{background:var(--c1);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;font-size:16px;box-shadow:0 3px 0 #000;min-height:46px}
+.tile.gone{visibility:hidden}.tile.in{background:var(--c2)}
+.thread2{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.m2{max-width:85%;border-radius:22px;padding:11px 15px;font-size:17px;line-height:1.35}
+.m2.a{align-self:flex-start;background:var(--c2);border-bottom-left-radius:6px}.m2.b{align-self:flex-end;background:#2f6bff;color:#fff;border-bottom-right-radius:6px}
+.blank{display:inline-block;min-width:60px;border-bottom:3px dashed var(--lime);font-weight:800;color:var(--lime)}.m2.b .blank{color:#fff}
+.blank.r{border-bottom-style:solid}.blank.w{color:var(--red);border-color:var(--red)}
+.micwrap{display:flex;flex-direction:column;align-items:center;margin-top:22px}
+.mic{width:96px;height:96px;border-radius:50%;background:#2f6bff;color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 #1b3f9c}
+.mic svg{width:40px;height:40px}.mic.rec{background:var(--red);box-shadow:0 0 0 10px rgba(255,77,77,.25);animation:pulse 1s infinite}
+#tIn{font-size:20px;font-weight:700;padding:16px;margin-top:6px}#tIn.r{border-color:var(--lime)}#tIn.w{border-color:var(--red)}
+.lfoot{padding:14px 20px calc(env(safe-area-inset-bottom) + 16px);border-top:1px solid var(--line);max-width:600px;margin:0 auto;width:100%;transition:background .2s}
+.lfoot.ok{background:#16230a;border-color:transparent}.lfoot.no{background:#2a0e0e;border-color:transparent}
+.fb{margin-bottom:12px}.fb b{display:block;font-family:var(--d);font-size:22px}.lfoot.ok .fb b{color:var(--lime)}.lfoot.no .fb b{color:var(--red)}
+.fb span{display:block;font-weight:700;margin-top:2px}.fb small{display:block;color:var(--mut);margin-top:2px}
+.lbtn{width:100%;min-height:56px;border-radius:18px;font-weight:800;font-size:17px;background:var(--c2);color:var(--mut);box-shadow:0 4px 0 #000}
+.lbtn.go{background:var(--lime);color:#0a0a0a;box-shadow:0 4px 0 var(--limeD)}
+.lfoot.no .lbtn.go{background:var(--red);color:#fff;box-shadow:0 4px 0 var(--redD)}
+.done{text-align:center;padding-top:20px}
+.done h3{font-family:var(--d);font-size:30px;line-height:1.05;margin:18px 0 4px}
+.burst{position:relative;width:140px;height:140px;margin:10px auto 0}
+.trophy{position:absolute;inset:20px;border-radius:34px;background:var(--lime);color:#0a0a0a;display:grid;place-items:center;font-family:var(--d);font-size:56px;box-shadow:0 8px 0 var(--limeD);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-20deg)}}
+.burst i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:3px;background:var(--lime);transform:rotate(var(--a)) translateY(-10px);opacity:0;animation:fly .9s var(--d) ease-out forwards}
+.burst i:nth-child(3n){background:#ff4d8d}.burst i:nth-child(3n+1){background:#2fd6ff}
+@keyframes fly{20%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(-95px)}}
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 8px}
+.rs div{background:var(--c1);border-radius:18px;padding:14px 8px;font-size:12px;font-weight:800;color:var(--mut)}
+.rs b{display:block;font-family:var(--d);font-size:24px;color:var(--ink)}
+</style>
+<div id="lesson" role="dialog" aria-label="Lesson">
+<div class="ltop"><button class="lx" id="lsX" aria-label="Close lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="lbar"><i id="lsBar"></i></div><span class="combo" id="lsCombo"></span></div>
+<p class="ltitle" id="lsTitle"></p>
+<div class="lbody" id="lsBody"></div>
+<div class="lfoot" id="lsFoot"></div>
+</div>
+<div class="toast" id="toast"></div>
 <div class="inst" id="inst"><b>Install YAP</b>Safari: Поделиться → «На экран Домой». Chrome: меню ⋮ → «Добавить на гл. экран».</div>
 <div class="tb"><nav id="nav" role="tablist">
 <button role="tab" data-v="path" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 20c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="8" r="2"/></svg><span>Path</span></button>
@@ -287,6 +370,8 @@ h3.s{font-family:var(--d);font-size:20px;margin:24px 0 10px}
 </nav></div>
 
 <script src="slang.js"></script>
+<script src="lessons.js"></script>
+<script src="lesson-engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
