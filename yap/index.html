@@ -73,7 +73,7 @@ h2{font-family:var(--d);font-size:28px;line-height:1.05;margin:4px 0 14px;letter
 .wk span{display:block;color:var(--ink);font-size:15px}
 .nd{display:flex;align-items:center;gap:14px;margin:12px 0}
 .dot{width:68px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:var(--d);font-size:20px;flex:none;background:var(--c2);color:var(--mut);box-shadow:0 6px 0 #000}
-.nd .lab{font-size:14px;line-height:1.25}.nd .lab b{display:block;font-size:15px}
+.nd .lab{font-size:14px;line-height:1.25;min-width:120px}.nd .lab b{display:block;font-size:15px}
 .n-done .dot{background:var(--lime);color:#0a0a0a;box-shadow:0 6px 0 var(--limeD)}
 .n-part .dot{background:var(--gold);color:#0a0a0a;box-shadow:0 6px 0 #b38716}
 .n-miss .dot{background:var(--c2);color:var(--red);box-shadow:0 6px 0 #000;outline:3px solid var(--red);outline-offset:-3px}
@@ -120,8 +120,9 @@ h2{font-family:var(--d);font-size:28px;line-height:1.05;margin:4px 0 14px;letter
 <section class="view" id="v-today">
 <div class="hero"><small id="dMeta"></small><b id="dTopic"></b><p id="dTask"></p></div>
 <button class="lstart" id="lsStart"></button>
-<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1f1f1f" stroke-width="5"/><circle id="ringC" cx="18" cy="18" r="15" fill="none" stroke="#d4ff3f" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="dCnt">0 / 4 done</b><span class="mut">Урок дня = чекпоинт. Остальное даёт бонус XP</span></div></div>
-<div class="win" id="win">Checkpoint cleared. One step closer to B1.</div>
+<div class="goalsel" id="goalSel"></div><p class="eta" id="goalEta"></p>
+<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#1f1f1f" stroke-width="5"/><circle id="ringC" cx="18" cy="18" r="15" fill="none" stroke="#d4ff3f" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg><div><b id="dCnt">0 / 4 done</b><span class="mut">Сколько уроков в день, решаешь ты. Больше уроков, быстрее B1</span></div></div>
+<div class="win" id="win">Daily goal done. Хочешь быстрее? Ещё урок!</div>
 <div id="tasks"></div>
 <p class="tip mut">Для урока напиши Claude в проекте «урок».</p>
 </section>
@@ -348,7 +349,29 @@ h3.s{font-family:var(--d);font-size:20px;margin:24px 0 10px}
 .burst i{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:3px;background:var(--lime);transform:rotate(var(--a)) translateY(-10px);opacity:0;animation:fly .9s var(--d) ease-out forwards}
 .burst i:nth-child(3n){background:#ff4d8d}.burst i:nth-child(3n+1){background:#2fd6ff}
 @keyframes fly{20%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(-95px)}}
-.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 8px}
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 8px}.rs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.goalsel{display:flex;align-items:center;gap:6px;margin:14px 0 4px;flex-wrap:wrap}.goalsel span{font-weight:800;font-size:14px;color:var(--mut);margin-right:4px}
+.goalsel button{border-radius:99px;padding:8px 14px;background:var(--c1);font-weight:800;font-size:14px;color:var(--mut);min-height:40px}
+.goalsel button[aria-selected=true]{background:var(--lime);color:#0a0a0a}
+.eta{margin:2px 2px 0;font-size:13px;font-weight:700;color:var(--lime)}
+.tbtn{display:block;margin-top:12px;background:rgba(0,0,0,.85);color:#fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:14px;min-height:44px;text-align:left;width:100%}
+.pill2{display:inline-block;vertical-align:middle;font-family:Archivo,system-ui,sans-serif;font-size:12px;font-weight:800;background:var(--c2);color:var(--mut);border-radius:99px;padding:3px 10px;margin-left:6px}
+.pill2.hot{background:#ff7a1a;color:#0a0a0a}
+.otr{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:3px}
+.fixs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fw{background:var(--c1);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px;box-shadow:0 3px 0 #000;min-height:50px}
+.fw.badw{background:var(--red);border-color:var(--red);color:#fff}.fw.miss{border-color:var(--gold);color:var(--gold)}
+.opts.rp .opt{border-radius:20px 20px 6px 20px;background:#13203f;border-color:#2f4f9f}
+.opts.rp .opt.sel{background:#2f6bff;color:#fff;border-color:#2f6bff}
+.sbar{height:10px;border-radius:99px;background:var(--c2);overflow:hidden;margin-bottom:18px}.sbar i{display:block;height:100%;width:100%;background:#ff7a1a}
+.scard{background:var(--c1);border:2px solid var(--line);border-radius:26px;padding:28px 18px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.scard b{font-family:var(--d);font-size:30px;line-height:1.1}.scard span{color:var(--mut);font-weight:800}.scard em{font-style:normal;font-size:19px;font-weight:700;color:var(--lime)}
+.scard.pop{animation:pop .25s}.scard.r{border-color:var(--lime);background:#16230a}.scard.w{border-color:var(--red);background:#2a0e0e}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sb{min-height:64px;border-radius:20px;font-weight:800;font-size:18px}.sb.no{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--redD)}.sb.yes{background:var(--lime);color:#0a0a0a;box-shadow:0 5px 0 var(--limeD)}
+.sb:active{transform:translateY(4px);box-shadow:none}
+.trophy.bad{background:var(--red);color:#fff;box-shadow:0 8px 0 var(--redD)}
+.goalp{margin-top:10px;font-weight:800;color:var(--lime)}
 .rs div{background:var(--c1);border-radius:18px;padding:14px 8px;font-size:12px;font-weight:800;color:var(--mut)}
 .rs b{display:block;font-family:var(--d);font-size:24px;color:var(--ink)}
 </style>

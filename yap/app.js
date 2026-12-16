@@ -16,7 +16,7 @@ wt:["Mixed conditionals","Инверсия и эмфаза: Never have I...","П
 wt:["Регистр: от сленга до делового","Синонимы и оттенки смысла","Игра слов и каламбуры","Поп-культура и отсылки","Стендап-комедия","Убеждение и риторика","Пишем как нативные авторы","Интервью и дебаты","Импровизация без подготовки","Тонкая настройка акцента","Длинный контент: 15+ минут","Финал: 5-минутное видео без сценария"]}];
 const ALL=SPAN*STAGES.length;
 const WEEK=[["Sunday","Review + quiz","Пройди квиз и повтори все карточки"],["Monday","Grammar in real talk","Напиши Claude «урок»: 10 фраз на правило недели"],["Tuesday","Slang day","Открой Learn → Slang, выучи 5 новых и придумай с каждым фразу"],["Wednesday","English for work","Напиши сообщение клиенту из США и дай Claude проверить"],["Thursday","Accent day","Clips → акцент: 2 минуты shadowing за носителем"],["Friday","Chat day","Прочитай 2 переписки в Chats вслух, потом «поговорим» с Claude"],["Saturday","Movie & YouTube","Clips → сцена из сериала, выпиши 3 фразы"]];
-const TASKS=[["Lesson of the day","Все упражнения внутри YAP · чекпоинт",10],["Flashcards","Повтори карточки на сегодня",5],["Clip + shadow","Clips: видео, повторяй вслух",10],["Chat with Claude","Напиши Claude «урок» или «поговорим»",15]];
+const TASKS=[["Lessons in YAP","Минимум 1 урок · цель по темпу выше",10],["Flashcards","Повтори карточки на сегодня",5],["Clip + shadow","Clips: видео, повторяй вслух",10],["Chat with Claude","Напиши Claude «урок» или «поговорим»",15]];
 
 const CHATS=[
 {id:'c1',t:'Weekend plans',lv:'A2',p:['Jake','You'],c:'#d4ff3f',m:[
@@ -143,43 +143,53 @@ const speak=(t,alt)=>window.yapSpeak(t,{alt});
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
-const dIdx=()=>Math.round((today()-S.start)/DAY),keyAt=i=>kOf(S.start+i*DAY),dn=k=>(S.days[k]||[]).length,cl=k=>(S.days[k]||[]).includes(0);
-const curStage=()=>Math.min(STAGES.length-1,Math.max(0,Math.floor(dIdx()/SPAN)));
-function streaks(){let best=0,run=0,prev=null;for(const k of Object.keys(S.days).filter(k=>cl(k)).map(Number).sort((a,b)=>a-b)){run=prev!==null&&Math.round((k-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=k}
+const dIdx=()=>Math.round((today()-S.start)/DAY),keyAt=i=>kOf(S.start+i*DAY),dn=k=>(S.days[k]||[]).length;
+S.ld=S.ld||{};S.goal=S.goal||2;
+if(S.cp===undefined)S.cp=Object.keys(S.days).filter(k=>(S.days[k]||[]).includes(0)).length;
+const cl=k=>(S.ld[k]||0)>0||(S.days[k]||[]).includes(0);
+const curStage=()=>Math.min(STAGES.length-1,Math.floor(S.cp/SPAN));
+function streaks(){let best=0,run=0,prev=null;const ks=new Set([...Object.keys(S.days),...Object.keys(S.ld)]);for(const k of [...ks].filter(k=>cl(k)).map(Number).sort((a,b)=>a-b)){run=prev!==null&&Math.round((k-prev)/DAY)===1?run+1:1;best=Math.max(best,run);prev=k}
 let cur=0,t=today();if(!cl(t))t=kOf(t-DAY);while(cl(t)){cur++;t=kOf(t-DAY)}return{cur,best}}
-const cpsIn=st=>{let n=0;for(let i=st*SPAN;i<(st+1)*SPAN;i++)if(cl(keyAt(i)))n++;return n};
-const cpsAll=()=>{let n=0;for(let i=0;i<ALL;i++)if(cl(keyAt(i)))n++;return n};
+const cpsIn=st=>Math.max(0,Math.min(SPAN,S.cp-st*SPAN));
+const cpsAll=()=>S.cp;
+const todayN=()=>S.ld[today()]||0;
+function etaTxt(){const st=curStage(),G=STAGES[st],left=SPAN-cpsIn(st);if(left<=0)return G.to+' reached!';const d=Math.ceil(left/S.goal);return `${left} lessons to ${G.to} · ~${d} ${d===1?'day':'days'} at ${S.goal}/day`}
 
 function head(){const st=curStage(),G=STAGES[st],cp=cpsIn(st),p=Math.round(cp/SPAN*100);
 $('lvName').innerHTML=`${G.from} <span style="color:${G.c}">→</span> ${G.to}`;
 $('sStreak').textContent=streaks().cur;$('sXp').textContent=S.xp;$('lvPct').textContent=p+'%';$('lvBar').style.width=Math.max(p,2)+'%';$('lvBar').style.background=G.c;
-$('lvLeft').textContent=cp>=SPAN?`${G.to} reached!`:(SPAN-cp)+' checkpoints to '+G.to;
-$('lvLvl').textContent='Level '+(1+Math.floor(S.xp/LVXP))+' · '+(LVXP-S.xp%LVXP)+' XP to next'}
+$('lvLeft').textContent=etaTxt();
+$('lvLvl').textContent='Level '+(1+Math.floor(S.xp/LVXP))}
 
 let viewStage=null;
-function renderPath(){const di=dIdx(),cs=curStage();if(viewStage===null)viewStage=cs;const st=viewStage,G=STAGES[st];
+function renderPath(){const cs=curStage();if(viewStage===null)viewStage=cs;const st=viewStage,G=STAGES[st];
 $('stg').innerHTML=STAGES.map((g,i)=>`<button data-s="${i}" aria-selected="${i===st}" class="${i>cs?'lk':''}">${g.from} → ${g.to}</button>`).join('');
 let h='';
 for(let j=0;j<SPAN;j++){const i=st*SPAN+j;
-if(j%28===0){const p=G.ph[j/28];h+=`<div class="unit" style="background:${G.c};color:${G.c==='#7b5cff'?'#fff':'#0a0a0a'}"><small>${G.from}→${G.to} · Phase ${j/28+1} · недели ${j/7+1}–${j/7+4}</small><b>${p[0]}</b><span style="font-weight:600;font-size:14px">${p[1]}</span></div>`}
-if(j%7===0)h+=`<div class="wk">Week ${j/7+1}<span>${G.wt[j/7]}</span></div>`;
-const k=keyAt(i),n=dn(k),ok=cl(k),boss=j%7===6;
-let c=i>di?'n-lock':ok?'n-done':i===di?'n-today':n>0?'n-part':'n-miss';if(i===di&&ok)c='n-done n-today';
-const x=Math.round(Math.sin(j*.85)*30)+30,d=new Date(k);
-const lab=i===di?'<span class="you">YOU ARE HERE</span><b>Today</b>':`<b>Day ${i+1}${boss?' · week check':''}</b>`;
-const sub=i>di?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined}):ok?'Cleared · tap to replay':i===di?'Tap to start':'Missed · tap to catch up';
-h+=`<div class="nd ${c}${boss?' n-boss':''}" style="margin-left:${x}%"${i===di?' id="here"':''}><button class="dot" data-d="${i}" aria-label="Day ${i+1}">${ok?'✓':boss?'★':i+1}</button><div class="lab">${lab}<span class="mut">${sub}</span></div></div>`}
-$('path').innerHTML=h+`<div class="fin" style="border-color:${G.c}"><b style="color:${G.c}">${G.to} unlocked</b><span class="mut">${st<STAGES.length-1?'Дальше: '+STAGES[st+1].from+' → '+STAGES[st+1].to:'Уровень носителя'}</span></div>`}
+if(j%28===0){const ph=j/28,p=G.ph[ph],gp=st*3+ph,end=(gp+1)*28,dark=G.c==='#7b5cff';h+=`<div class="unit" style="background:${G.c};color:${dark?'#fff':'#0a0a0a'}"><small>${G.from}→${G.to} · Phase ${ph+1} · уроки ${i+1}–${i+28}</small><b>${p[0]}</b><span style="font-weight:600;font-size:14px">${p[1]}</span>${S.cp<end?`<button class="tbtn" data-test="${gp+1}">Знаешь это? Сдай тест и перепрыгни →</button>`:''}</div>`}
+if(j%7===0)h+=`<div class="wk">Unit ${j/7+1}<span>${G.wt[j/7]}</span></div>`;
+const done=i<S.cp,cur=i===S.cp,boss=j%7===6;
+const c=done?'n-done':cur?'n-today':'n-lock';
+const x=Math.round(Math.sin(j*.85)*22)+22;
+const lab=cur?`<span class="you">YOU ARE HERE</span><b>Lesson ${i+1}${boss?' · Boss':''}</b>`:`<b>Lesson ${i+1}${boss?' · Boss':''}</b>`;
+const sub=done?'Done · tap to replay':cur?'Tap to start · ~10 min':'Locked';
+h+=`<div class="nd ${c}${boss?' n-boss':''}" style="margin-left:${x}%"${cur?' id="here"':''}><button class="dot" data-d="${i}" aria-label="Lesson ${i+1}">${done?'✓':boss?'★':i+1}</button><div class="lab">${lab}<span class="mut">${sub}</span></div></div>`}
+$('path').innerHTML=h+`<div class="fin" style="border-color:${G.c}"><b style="color:${G.c}">${G.to} unlocked</b><span class="mut">${st<STAGES.length-1?'Дальше: '+STAGES[st+1].from+' → '+STAGES[st+1].to:'Уровень носителя. Дальше: IELTS'}</span></div>`}
 $('stg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;viewStage=+b.dataset.s;renderPath();window.scrollTo(0,0)});
-$('path').addEventListener('click',e=>{const b=e.target.closest('.nd');if(!b)return;const d=+b.querySelector('.dot').dataset.d;if(d<=dIdx())LE.open(d);else{const t=$('toast');t.textContent='Locked. Пройди сначала предыдущие дни';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}});
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)};
+$('path').addEventListener('click',e=>{const tb=e.target.closest('.tbtn');if(tb){const p=+tb.dataset.test;LE.open((p-1)*28,{test:p});return}
+const b=e.target.closest('.nd');if(!b)return;const d=+b.querySelector('.dot').dataset.d;if(d<=S.cp)LE.open(d,{replay:d<S.cp});else toast('Locked. Пройди предыдущие уроки или сдай тест фазы')});
 
-function renderToday(){const d=new Date(),w=WEEK[d.getDay()],done=S.days[today()]||[],di=dIdx(),st=curStage(),wk=Math.min(11,Math.floor(Math.max(0,di-st*SPAN)/7)),G=STAGES[st];
-$('dMeta').textContent=`${w[0]} · ${G.from}→${G.to} · Day ${di+1} · Week ${wk+1}`;$('dTopic').textContent=w[1];$('dTask').textContent=w[2]+'. Тема недели: '+G.wt[wk]+'.';
-$('dCnt').textContent=(done.includes(0)?'Checkpoint cleared':'Lesson not done yet')+' · '+done.length+'/4';$('ringC').setAttribute('stroke-dasharray',done.length*25+' 100');$('win').style.display=done.includes(0)?'block':'none';
-$('lsStart').innerHTML=cl(today())?'<b>Lesson done ✓</b><span>Tap to replay for XP</span>':`<b>Start lesson</b><span>Day ${di+1} · ~5 min · ${STAGES[st].from}→${STAGES[st].to}</span>`;
-$('tasks').innerHTML=TASKS.map((x,i)=>`<button class="task${done.includes(i)?' done':''}" role="checkbox" aria-checked="${done.includes(i)}" data-i="${i}"><span class="box">${done.includes(i)?'✓':''}</span><div><h3>${x[0]}</h3><p>${x[1]} · ${x[2]} мин</p></div><span class="xp">+${TXP} XP</span></button>`).join('')}
-$('lsStart').onclick=()=>LE.open(dIdx());
-$('tasks').addEventListener('click',e=>{const el=e.target.closest('.task');if(!el)return;if(+el.dataset.i===0){LE.open(dIdx());return}const i=+el.dataset.i,k=today(),a=S.days[k]||[],j=a.indexOf(i);
+function renderToday(){const d=new Date(),w=WEEK[d.getDay()],done=S.days[today()]||[],st=curStage(),wk=Math.min(11,Math.floor(cpsIn(st)/7)),G=STAGES[st],n=todayN();
+$('dMeta').textContent=`${w[0]} · ${G.from}→${G.to} · Unit ${wk+1}`;$('dTopic').textContent=w[1];$('dTask').textContent=w[2]+'. Тема юнита: '+G.wt[wk]+'.';
+$('dCnt').textContent=`${n} / ${S.goal} lessons today`;$('ringC').setAttribute('stroke-dasharray',Math.min(100,Math.round(n/S.goal*100))+' 100');$('win').style.display=n>=S.goal?'block':'none';
+$('lsStart').innerHTML=S.cp>=ALL?'<b>All lessons done</b><span>Replay any lesson on the Path</span>':`<b>${n?'Next lesson':'Start lesson'} ${S.cp+1}</b><span>~10 min · 18+ упражнений · ${G.from}→${G.to}</span>`;
+$('goalSel').innerHTML='<span>Темп:</span>'+[1,2,3,5].map(g=>`<button data-g="${g}" aria-selected="${g===S.goal}">${g}/day</button>`).join('');
+$('goalEta').textContent=etaTxt();
+$('tasks').innerHTML=TASKS.map((x,i)=>{const on=i===0?n>0:done.includes(i);return`<button class="task${on?' done':''}" role="checkbox" aria-checked="${on}" data-i="${i}"><span class="box">${on?'✓':''}</span><div><h3>${x[0]}</h3><p>${x[1]} · ${x[2]} мин</p></div><span class="xp">+${TXP} XP</span></button>`}).join('')}
+$('goalSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.g;save();renderToday();head()});
+$('lsStart').onclick=()=>{if(S.cp<ALL)LE.open(S.cp)};
+$('tasks').addEventListener('click',e=>{const el=e.target.closest('.task');if(!el)return;if(+el.dataset.i===0){if(S.cp<ALL)LE.open(S.cp);return}const i=+el.dataset.i,k=today(),a=S.days[k]||[],j=a.indexOf(i);
 if(j<0){a.push(i);addXp(TXP);buzz()}else{a.splice(j,1);addXp(-TXP)}S.days[k]=a;save();renderToday();head()});
 
 const hasCard=en=>S.cards.some(c=>c.en.toLowerCase()===en.toLowerCase());
@@ -257,7 +267,7 @@ $('grid').innerHTML=h;const st=streaks();$('kBest').textContent=st.best;$('kDays
 const ws=[];for(let i=6;i>=0;i--){const k=kOf(t-i*DAY);ws.push([new Date(k).toLocaleDateString('en-US',{weekday:'short'}),S.xpDay[k]||0,i===0])}
 const mx=Math.max(40,...ws.map(w=>w[1]));$('week').innerHTML=ws.map(w=>`<div${w[2]?' class="t"':''}><span>${w[1]}</span><i style="height:${Math.max(4,Math.round(w[1]/mx*70))}px"></i><span>${w[0]}</span></div>`).join('');
 const own=S.cards.filter(c=>String(c.id)[0]==='u').length,cp=cpsAll(),chats=Object.keys(S.chats).length;
-const A=[["First step","Первый чекпоинт",cp>=1],["Warm up","Серия 3 дня",st.best>=3],["On fire","Серия 7 дней",st.best>=7],["Locked in","Серия 30 дней",st.best>=30],["Unstoppable","Серия 100 дней",st.best>=100],["B1 unlocked","84 чекпоинта",cp>=84],["B2 unlocked","168 чекпоинтов",cp>=168],["C1 unlocked","252 чекпоинта",cp>=252],["C2: native","336 чекпоинтов",cp>=336],["Card shark","100 повторов карточек",S.reviews>=100],["Slang lord","50 слов сленга в карточках",own>=50],["Group chat","Прочитай все переписки",chats>=CHATS.length],["500 XP club","Набери 500 XP",S.xp>=500],["XP machine","Набери 5000 XP",S.xp>=5000]];
+const A=[["First step","Первый урок",cp>=1],["Warm up","Серия 3 дня",st.best>=3],["On fire","Серия 7 дней",st.best>=7],["Locked in","Серия 30 дней",st.best>=30],["Unstoppable","Серия 100 дней",st.best>=100],["B1 unlocked","84 урока",cp>=84],["B2 unlocked","168 уроков",cp>=168],["C1 unlocked","252 урока",cp>=252],["C2: native","336 уроков",cp>=336],["Grinder","5 уроков за день",Object.values(S.ld).some(v=>v>=5)],["Card shark","100 повторов карточек",S.reviews>=100],["Slang lord","50 слов сленга в карточках",own>=50],["Group chat","Прочитай все переписки",chats>=CHATS.length],["500 XP club","Набери 500 XP",S.xp>=500],["XP machine","Набери 5000 XP",S.xp>=5000]];
 $('ach').innerHTML=A.map(a=>`<div class="${a[2]?'got':''}"><b>${a[2]?'✓ ':''}${a[0]}</b>${a[1]}</div>`).join('')}
 $('pm').onclick=()=>{cm.setMonth(cm.getMonth()-1);renderStats()};$('nm').onclick=()=>{cm.setMonth(cm.getMonth()+1);renderStats()};
 $('bkCopy').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='Скопировано. Вставь код в заметки.'}catch(e){$('bkIn').value=code;$('bkIn').select();$('bkMsg').textContent='Код в поле выше: выдели и скопируй вручную.'}};
@@ -276,7 +286,12 @@ if(!en||!ru){$('err').textContent='Впиши фразу и перевод';retu
 addCard(en,ru,$('fEx').value.trim(),'my phrase');['fEn','fRu','fEx'].forEach(i=>$(i).value='');$('err').textContent='';save();head();renderList()});
 ['fEn','fRu'].forEach(i=>$(i).addEventListener('input',()=>$('err').textContent=''));
 
-const LE=window.YAPLE=window.makeLessonEngine({get S(){return S},save,addXp,speak,esc,buzz,CHATS,keyAt,addCard:(a,b,c,d)=>addCard(a,b,c,d),target:()=>STAGES[curStage()].to,onDone:()=>head(),after:()=>{head();const v=document.querySelector('#nav [aria-selected=true]').dataset.v;if(v==='path'){renderPath();const h=$('here');if(h)h.scrollIntoView({block:'center'})}else if(v==='today')renderToday()}});
+function onFinish(r){const k=today();
+if(r.test){const passed=r.acc>=80;if(passed){S.cp=Math.max(S.cp,r.test*28);if(!S.ld[k])S.ld[k]=0;S.ld[k]++;const a=S.days[k]||[];if(!a.includes(0))a.push(0);S.days[k]=a}save();head();return{passed,cp:S.cp}}
+const first=r.i===S.cp;if(first){S.cp++;addXp(10)}S.ld[k]=(S.ld[k]||0)+1;const a=S.days[k]||[];if(!a.includes(0))a.push(0);S.days[k]=a;
+let added=0;for(const w of r.nw||[])if(addCard(w.en,w.ru,w.ex,w.cat))added++;
+save();head();const n=S.ld[k];return{first,added,eta:etaTxt(),today:n>=S.goal?`Цель дня ${S.goal}/${S.goal} выполнена! Можно ещё, если в потоке`:`Сегодня ${n}/${S.goal} уроков`,canNext:S.cp<ALL}}
+const LE=window.YAPLE=window.makeLessonEngine({get S(){return S},save,addXp,speak,esc,buzz,CHATS,onFinish,startNext:()=>{if(S.cp<ALL)LE.open(S.cp)},after:()=>{head();const v=document.querySelector('#nav [aria-selected=true]').dataset.v;if(v==='path'){renderPath();const h=$('here');if(h)h.scrollIntoView({block:'center'})}else if(v==='today')renderToday()}});
 const LEARN=['cards','quiz','slang','words'];let lastLearn='cards';
 function show(v){if(v==='learn')v=lastLearn;if(LEARN.includes(v))lastLearn=v;
 const nv=LEARN.includes(v)?'learn':v;
