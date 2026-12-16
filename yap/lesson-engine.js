@@ -2,7 +2,7 @@ window.makeLessonEngine=function(api){
 const {save,addXp,speak,esc,buzz,onDone}=api;
 const SLANG=window.SLANG||[],SENT=window.SENT||[],CHATS=api.CHATS;
 const $=id=>document.getElementById(id);
-const CAT_ORDER=['Everyday','Gen Z','Texting','Reactions','Streamer & TikTok','Gym','Food','People','Money & work'];
+const CAT_ORDER=['Everyday','From your FYP','Gen Z','Texting','Reactions','Streamer & TikTok','Gym','Food','People','Money & work'];
 const byCat={};SLANG.forEach(x=>{(byCat[x[3]]=byCat[x[3]]||[]).push(x)});
 const ORDER=[];{let added=true,r=0;while(added){added=false;for(const c of CAT_ORDER){const a=byCat[c]||[];if(a[r]){ORDER.push(a[r]);added=true}}r++}}
 for(const c in byCat)if(!CAT_ORDER.includes(c))ORDER.push(...byCat[c]);
@@ -104,7 +104,7 @@ try{rec.start()}catch(e){$('micTxt').textContent='Микрофон недост�
 function onClick(e){const b=e.target.closest('button');if(!b)return;const st=L&&L.steps[pos];
 if(b.id==='lsX'){close();return}
 if(b.dataset.say){speak(b.dataset.say);return}
-if(b.dataset.slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.slow);u.lang='en-US';u.rate=.6;speechSynthesis.speak(u)}catch(e){}return}
+if(b.dataset.slow){window.yapSpeak(b.dataset.slow,{rate:.6});return}
 if(b.id==='lsCheck'){check();return}
 if(b.id==='lsNext'){if(st&&st.k==='intro'){/*learned*/}next();return}
 if(b.id==='lsSkip'||b.id==='lsSaid'){if(b.id==='lsSaid'){correct++;combo++;maxCombo=Math.max(maxCombo,combo)}next();return}

@@ -91,6 +91,27 @@ const CHATS=[
 ['a',"*nah* he's got *main character energy* tho","Не, ну энергия главного героя у него есть"],
 ['b',"main character? he's an *NPC* today","Главный герой? Сегодня он NPC"],
 ['a',"*y'all* are so mean *lmao*","Вы все такие злые, ахах"]]},
+{id:'c13',t:'FC pack opening',lv:'B1',p:['Ryan','You'],c:'#2fd6ff',m:[
+['a',"bro I just packed a *walkout*","Бро, мне только что выпала карточка с выходом"],
+['b',"*no way*, who is it?","Не может быть, кто?"],
+['a',"Dybala. *insane pack luck* fr","Дибала. Безумное везение реально"],
+['b',"did you finish the *SBC* tho?","А SBC ты доделал?"],
+['a',"nah, 4-3-3 is *the meta* rn, I need him in midfield","Не, 4-3-3 сейчас самая сильная схема, он мне нужен в полузащите"],
+['b',"*he's him*. *W*","Он тот самый. Победа"]]},
+{id:'c14',t:'OG Fortnite squad',lv:'B1',p:['Kai','You'],c:'#d4ff3f',m:[
+['a',"*where we dropping*?","Куда прыгаем?"],
+['b',"Tilted. *OG* vibes","Тилтед. Олдскульный вайб"],
+['a',"bet. don't *sweat* too hard lol","Договорились. Только не потей слишком, лол"],
+['b',"I'm *carrying* this squad today","Сегодня я тащу эту команду"],
+['a',"you died to *lag* last time *lmao*","Ты в прошлый раз умер из-за лага, ахах"],
+['b',"*take me back* to chapter 2","Верните меня во вторую главу"]]},
+{id:'c15',t:'UFC night',lv:'B2',p:['Marcus','You'],c:'#ff4d8d',m:[
+['a',"did you watch UFC last night?","Смотрел UFC вчера?"],
+['b',"yeah bro, he *got rocked* in round one","Да, бро, его потрясло в первом раунде"],
+['a',"thought he was gonna *tap out*","Думал, он сдастся"],
+['b',"nah, he came back and got the *KO*. *that's cold*","Не, он вернулся и нокаутировал. Это хладнокровно"],
+['a',"he's *pound for pound* the best rn","Сейчас он лучший вне весовых категорий"],
+['b',"*facts*. *in his prime* for sure","Факт. Точно на пике формы"]]},
 {id:'c12',t:'Situationship talk',lv:'B2',p:['Jess','You'],c:'#7b5cff',m:[
 ['a',"so are you two dating or what?","Так вы встречаетесь или как?"],
 ['b',"*idk*, it's more of a *situationship*","Не знаю, это скорее отношения без статуса"],
@@ -118,7 +139,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const addXp=n=>{const k=today();S.xp=Math.max(0,S.xp+n);S.xpDay[k]=Math.max(0,(S.xpDay[k]||0)+n)};
-const speak=(t,alt)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\*/g,''));u.lang='en-US';u.rate=.92;const v=speechSynthesis.getVoices().filter(v=>v.lang==='en-US');const m=v.filter(x=>/Aaron|Fred|Alex|Daniel|Google US/.test(x.name)),f=v.filter(x=>/Samantha|Nicky|Allison|Ava/.test(x.name));const best=(alt?m[0]:f[0])||v[alt?1:0]||v[0];if(best)u.voice=best;speechSynthesis.speak(u)}catch(e){}};
+const speak=(t,alt)=>window.yapSpeak(t,{alt});
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
@@ -214,7 +235,7 @@ if(b.id==='cBack'){openChat=null;renderChats();return}
 const c=CHATS.find(x=>x.id===openChat);if(!c)return;
 if(b.dataset.m){const m=c.m[+b.dataset.m];let tr=b.querySelector('.tr');if(tr)tr.remove();else{tr=document.createElement('span');tr.className='tr';tr.textContent=m[2];b.appendChild(tr)}speak(m[1],m[0]==='a')}
 if(b.dataset.w)speak(b.dataset.w);
-if(b.id==='cPlay'){try{speechSynthesis.cancel();c.m.forEach(m=>{const u=new SpeechSynthesisUtterance(m[1].replace(/\*/g,''));u.lang='en-US';u.rate=.95;const v=speechSynthesis.getVoices().filter(v=>v.lang==='en-US');if(v.length)u.voice=v[m[0]==='a'?Math.min(1,v.length-1):0];speechSynthesis.speak(u)})}catch(e){}}
+if(b.id==='cPlay')window.yapSpeakQueue(c.m.map(m=>[m[1],m[0]==='a']));
 if(b.id==='cDone'){if(!S.chats[c.id]){S.chats[c.id]=1;addXp(10);buzz();save();head()}openChat=null;renderChats();window.scrollTo(0,0)}});
 
 const YT='<svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg>';
